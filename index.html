@@ -3,63 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>964 Street Bites | المنيو الرسمي</title>
+<title>964 Street Bites | منيو الكرسمس 🎄</title>
 <style>
 :root {
-  --bg-color: #e8eae6;
-  --card-bg: #f5f6f4;
-  --main-green: #112d22;
+  --bg-color: #f3efe6;
+  --card-bg: #fffdf9;
+  --main-green: #0f2e22;
   --accent-green: #1b4d3e;
+  --xmas-red: #b81d24;
+  --xmas-dark-red: #821116;
+  --xmas-gold: #d4af37;
   --text-dark: #111111;
   --text-muted: #555555;
 }
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: var(--bg-color);
+  background-image: radial-gradient(#d8d2c5 1px, transparent 1px);
+  background-size: 20px 20px;
   color: var(--text-dark);
   margin: 0;
   padding: 0;
   scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* تأثير تساقط الثلوج الخفيف */
+.snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(184, 29, 36, 0.4), 0 0 8px rgba(0,0,0,0.2);
+  user-select: none;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0.9; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+}
+
+/* شريط تهنئة الكرسمس العلوي */
+.xmas-top-banner {
+  background: linear-gradient(90deg, var(--xmas-dark-red), var(--xmas-red), var(--xmas-dark-red));
+  color: #fff;
+  text-align: center;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--xmas-gold);
 }
 
 .header {
   text-align: center;
-  padding: 15px;
+  padding: 20px 15px 15px 15px;
   background: var(--main-green);
   color: white;
-  border-bottom: 5px solid #000;
-  background-image: linear-gradient(45deg, #112d22 25%, #0b1f17 25%, #0b1f17 50%, #112d22 50%, #112d22 75%, #0b1f17 75%, #0b1f17 100%);
-  background-size: 24px 24px;
+  border-bottom: 5px solid var(--xmas-red);
+  background-image: 
+    radial-gradient(circle at 15% 25%, rgba(212, 175, 55, 0.15) 2px, transparent 3px),
+    radial-gradient(circle at 85% 30%, rgba(184, 29, 36, 0.2) 3px, transparent 4px),
+    linear-gradient(45deg, #0f2e22 25%, #091e16 25%, #091e16 50%, #0f2e22 50%, #0f2e22 75%, #091e16 75%, #091e16 100%);
+  background-size: 60px 60px, 70px 70px, 24px 24px;
+  position: relative;
 }
+
 .header h1 {
   margin: 0 0 5px 0;
   color: #ffffff;
   font-size: 28px;
   font-weight: 900;
   letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.santa-hat {
+  font-size: 26px;
+  display: inline-block;
+  transform: rotate(-12deg);
 }
 .header p {
   margin: 0 0 8px 0;
-  color: #d0ded5;
+  color: #f8e9c8;
   font-size: 13px;
   font-weight: bold;
 }
 .working-hours {
   display: inline-block;
-  background: rgba(0, 0, 0, 0.4);
-  color: #ffcc00;
+  background: rgba(184, 29, 36, 0.85);
+  color: #fff;
   padding: 5px 15px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: bold;
-  border: 1px solid rgba(255, 204, 0, 0.3);
+  border: 1px solid var(--xmas-gold);
   margin-top: 3px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* أضواء الكرسمس الزخرفية */
+.xmas-lights {
+  display: flex;
+  justify-content: space-around;
+  background: #091e16;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+.bulb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: glow 1.5s infinite alternate;
+}
+.bulb:nth-child(3n+1) { background: #ff3b3f; box-shadow: 0 0 8px #ff3b3f; animation-delay: 0s; }
+.bulb:nth-child(3n+2) { background: #ffd700; box-shadow: 0 0 8px #ffd700; animation-delay: 0.5s; }
+.bulb:nth-child(3n+3) { background: #25d366; box-shadow: 0 0 8px #25d366; animation-delay: 1s; }
+@keyframes glow {
+  from { opacity: 0.4; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.15); }
 }
 
 /* شريط حالة الشاحنة والروابط المباشرة */
 .info-bar {
   max-width: 650px;
-  margin: 10px auto;
+  margin: 12px auto 8px auto;
   padding: 0 15px;
   box-sizing: border-box;
   display: flex;
@@ -68,28 +147,29 @@ body {
   flex-wrap: wrap;
 }
 .badge-status {
-  background: #1b4d3e;
+  background: var(--main-green);
   color: #25d366;
   padding: 6px 12px;
   border-radius: 15px;
   font-size: 12px;
   font-weight: bold;
-  border: 1px solid #25d366;
+  border: 1px solid var(--xmas-gold);
 }
 .social-btn, .map-btn {
-  background: #1b4d3e;
+  background: var(--main-green);
   color: #fff;
   padding: 6px 12px;
   border-radius: 15px;
   font-size: 12px;
   font-weight: bold;
   text-decoration: none;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(212, 175, 55, 0.4);
   transition: 0.2s;
 }
 .social-btn:hover, .map-btn:hover {
-  background: #25d366;
-  color: #111;
+  background: var(--xmas-red);
+  color: #fff;
+  border-color: var(--xmas-gold);
 }
 
 /* زر مشاركة المنيو */
@@ -101,10 +181,10 @@ body {
   text-align: center;
 }
 .btn-share {
-  background: #0b1f17;
+  background: var(--xmas-red);
   color: #fff;
-  border: 1px dashed #25d366;
-  padding: 6px 14px;
+  border: 1px dashed var(--xmas-gold);
+  padding: 6px 16px;
   border-radius: 15px;
   font-size: 12px;
   font-weight: bold;
@@ -113,6 +193,7 @@ body {
   align-items: center;
   gap: 6px;
   transition: 0.2s;
+  box-shadow: 0 2px 5px rgba(184, 29, 36, 0.25);
 }
 
 /* تنسيق سلايدر الصور المتحركة تلقائياً */
@@ -132,8 +213,9 @@ body {
   height: 220px;
   object-fit: cover;
   border-radius: 12px;
-  border: 3px solid var(--main-green);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  border: 3px solid var(--xmas-red);
+  outline: 2px solid var(--xmas-gold);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 .fade {
   animation: fadeEffect 1.5s;
@@ -145,7 +227,7 @@ body {
 
 /* شريط الأزرار السريعة بالأعلى */
 .nav-categories {
-  background: #0b1f17;
+  background: var(--main-green);
   padding: 10px;
   display: flex;
   gap: 8px;
@@ -154,16 +236,16 @@ body {
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-  border-bottom: 2px solid #25d366;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+  border-bottom: 3px solid var(--xmas-red);
 }
 .nav-categories::-webkit-scrollbar {
   display: none;
 }
 .nav-btn {
-  background: #1b4d3e;
-  color: white;
-  border: none;
+  background: #173f30;
+  color: #fff;
+  border: 1px solid rgba(212, 175, 55, 0.4);
   padding: 8px 14px;
   border-radius: 15px;
   font-size: 13px;
@@ -173,8 +255,9 @@ body {
   transition: 0.2s;
 }
 .nav-btn:hover {
-  background: #25d366;
-  color: #111;
+  background: var(--xmas-red);
+  color: #fff;
+  border-color: var(--xmas-gold);
 }
 
 .container {
@@ -184,25 +267,26 @@ body {
 }
 .section-title {
   color: #ffffff;
-  background-color: var(--main-green);
+  background: linear-gradient(135deg, var(--main-green) 70%, var(--xmas-red) 100%);
   font-size: 17px;
   margin: 25px 0 12px 0;
   font-weight: bold;
   padding: 10px 15px;
-  border-radius: 6px;
-  border-left: 5px solid #000;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  border-right: 5px solid var(--xmas-red);
+  border-bottom: 2px solid var(--xmas-gold);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.12);
 }
 .item-card {
   background: var(--card-bg);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 15px;
   margin-bottom: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border: 2px dashed var(--accent-green);
-  box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+  border: 2px dashed var(--xmas-red);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
   position: relative;
   flex-wrap: wrap;
   gap: 10px;
@@ -225,10 +309,11 @@ body {
 }
 .normal-price {
   color: white;
-  background-color: var(--main-green);
+  background-color: var(--xmas-red);
+  border: 1px solid var(--xmas-gold);
   font-weight: bold;
   font-size: 14px;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: 6px;
   display: inline-block;
   margin-top: 5px;
@@ -254,14 +339,15 @@ body {
 .variant-btn.active {
   background: var(--main-green);
   color: #fff;
+  border-color: var(--xmas-gold);
 }
 
-/* خيارات التعديل والإضافات السريعة (تشيك بوكس وخانات) */
+/* خيارات التعديل والإضافات السريعة */
 .extras-box {
   width: 100%;
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px solid #ddd;
+  border-top: 1px dashed #d8cfc0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -269,9 +355,9 @@ body {
 }
 .extra-option {
   background: #fff;
-  border: 1px solid #ccc;
+  border: 1px solid #d4af37;
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: 5px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -279,6 +365,7 @@ body {
 }
 .extra-option input {
   cursor: pointer;
+  accent-color: var(--xmas-red);
 }
 
 .controls {
@@ -288,13 +375,13 @@ body {
   background: #ffffff;
   padding: 6px 10px;
   border-radius: 20px;
-  border: 1px solid var(--accent-green);
-  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+  border: 1.5px solid var(--xmas-red);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
 }
 .btn-qty {
   background: var(--main-green);
   color: white;
-  border: none;
+  border: 1px solid var(--xmas-gold);
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -304,13 +391,17 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: 0.15s;
+}
+.btn-qty:active {
+  background: var(--xmas-red);
 }
 .qty-num {
   font-size: 16px;
   font-weight: bold;
   min-width: 15px;
   text-align: center;
-  color: var(--main-green);
+  color: var(--xmas-red);
 }
 
 /* خانة الطلب المسبق والملاحظات */
@@ -326,7 +417,7 @@ body {
 .custom-input {
   width: 100%;
   background: var(--card-bg);
-  border: 2px dashed var(--accent-green);
+  border: 2px dashed var(--xmas-red);
   border-radius: 8px;
   padding: 10px;
   color: var(--text-dark);
@@ -336,7 +427,7 @@ body {
   outline: none;
 }
 .custom-input:focus {
-  border-color: #25d366;
+  border-color: var(--main-green);
 }
 
 /* قسم التوصيل والعداد الإلكتروني في الفوتر */
@@ -345,24 +436,24 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(17, 45, 34, 0.98);
+  background: rgba(15, 46, 34, 0.98);
   backdrop-filter: blur(10px);
   padding: 10px 15px;
   text-align: center;
-  border-top: 3px solid #000;
+  border-top: 3px solid var(--xmas-red);
   z-index: 100;
-  box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+  box-shadow: 0 -4px 12px rgba(0,0,0,0.25);
 }
 .live-counter {
   max-width: 450px;
   margin: 0 auto 6px auto;
-  background: #0b1f17;
-  color: #ffcc00;
+  background: #091e16;
+  color: #ffd700;
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 13px;
   font-weight: bold;
-  border: 1px solid #1b4d3e;
+  border: 1px solid var(--xmas-gold);
   display: flex;
   justify-content: space-between;
 }
@@ -372,10 +463,10 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #0b1f17;
+  background: #091e16;
   padding: 5px 12px;
   border-radius: 8px;
-  border: 1px solid #1b4d3e;
+  border: 1px solid rgba(212, 175, 55, 0.4);
   color: white;
   font-size: 13px;
 }
@@ -390,9 +481,9 @@ body {
   cursor: pointer;
 }
 .btn-order {
-  background: #25d366;
+  background: linear-gradient(90deg, #1ea851, #25d366);
   color: white;
-  border: none;
+  border: 1.5px solid var(--xmas-gold);
   padding: 9px 20px;
   font-size: 14px;
   font-weight: bold;
@@ -400,16 +491,32 @@ body {
   cursor: pointer;
   width: 100%;
   max-width: 450px;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
 }
 </style>
 </head>
 <body>
 
+<!-- حاوية تساقط الثلوج -->
+<div class="snow-container" id="snowContainer"></div>
+
+<!-- شريط تهنئة الكرسمس -->
+<div class="xmas-top-banner">
+  🎄 أجواء الكرسمس والسنة الجديدة في 964 Street Bites ❄️🎅
+</div>
+
 <div class="header">
-  <h1>964 STREET BITES</h1>
-  <p>نكهة الشارع... بأسلوبنا 🌮🍔</p>
+  <h1><span class="santa-hat">🎅</span> 964 STREET BITES 🎄</h1>
+  <p>نكهة الشارع... بأجواء شتوية دافئة 🌮🍔❄️</p>
   <div class="working-hours">⏰ أوقات العمل: من 6:00 مساءً إلى 2:00 صباحاً</div>
+</div>
+
+<!-- أضواء الكرسمس -->
+<div class="xmas-lights">
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
 </div>
 
 <!-- شريط حالة الشاحنة والروابط المباشرة -->
@@ -423,10 +530,10 @@ body {
 
 <!-- زر مشاركة المنيو -->
 <div class="share-banner">
-  <button class="btn-share" onclick="shareMenu()">🔗 شارك المنيو مع أصدقائك</button>
+  <button class="btn-share" onclick="shareMenu()">🎁 شارك منيو الكرسمس مع أصدقائك</button>
 </div>
 
-<!-- سلايدر الصور المتحركة (تمت إضافة 964Deal.PNG كصورة أولى) -->
+<!-- سلايدر الصور المتحركة -->
 <div class="slideshow-container">
   <div class="slide fade">
     <img src="964Deal.PNG" alt="عروض 964">
@@ -444,8 +551,8 @@ body {
 
 <!-- أزرار التنقل السريع بالأعلى -->
 <div class="nav-categories">
-  <a href="#bestsellers" class="nav-btn">⭐ الأكثر مبيعاً</a>
-  <a href="#offers" class="nav-btn">🔥 العروض</a>
+  <a href="#bestsellers" class="nav-btn">🎄 الأكثر مبيعاً</a>
+  <a href="#offers" class="nav-btn">🎁 العروض</a>
   <a href="#tacos" class="nav-btn">🌮 التاكو</a>
   <a href="#burritos" class="nav-btn">🌯 البوريتو</a>
   <a href="#sandwiches" class="nav-btn">🥪 ساندويتشات</a>
@@ -458,22 +565,20 @@ body {
 <div class="container">
   
   <!-- قسم الأكثر مبيعاً -->
-  <div id="bestsellers" class="section-title">⭐ الأكثر مبيعاً في 964</div>
+  <div id="bestsellers" class="section-title">🎄 الأكثر مبيعاً في 964</div>
 
   <div class="item-card">
     <div class="item-info">
       <h3>تاكو (3 قطع)</h3>
       <p>3 قطع تاكو طازجة مع خس، جبنة موزريلا، وصوص 964 المميز</p>
       
-      <!-- أزرار اختيار اللحم أو الدجاج جنباً إلى جنب -->
       <div class="variant-group">
         <button type="button" class="variant-btn active" id="bs_btn_meat" onclick="setBestsellerType('meat')">🥩 لحم (6,000)</button>
         <button type="button" class="variant-btn" id="bs_btn_chicken" onclick="setBestsellerType('chicken')">🍗 دجاج (5,500)</button>
       </div>
 
-      <!-- إضافات وإزالات سريعة -->
       <div class="extras-box">
-        <label class="extra-option"><input type="checkbox" id="bs_extra_cheese"> جبن زيادة (+500)</label>
+        <label class="extra-option"><input type="checkbox" id="bs_extra_cheese" onchange="updateTotal()"> جبن زيادة (+500)</label>
         <label class="extra-option"><input type="checkbox" id="bs_extra_spicy"> صوص سبايسي</label>
         <label class="extra-option"><input type="checkbox" id="bs_no_onion"> بدون بصل</label>
         <label class="extra-option"><input type="checkbox" id="bs_no_jalapeno"> بدون هالبينو</label>
@@ -493,7 +598,7 @@ body {
       <h3>بوريتو فنكر كرسبي</h3>
       <p>كرسبي مع فنكر، جبنة الشيدر الذائبة، خس طازج، مخلل، وصوص 964 الخاص</p>
       <div class="extras-box">
-        <label class="extra-option"><input type="checkbox" id="b_extra_cheese"> جبن زيادة (+500)</label>
+        <label class="extra-option"><input type="checkbox" id="b_extra_cheese" onchange="updateTotal()"> جبن زيادة (+500)</label>
         <label class="extra-option"><input type="checkbox" id="b_no_pickles"> بدون مخلل</label>
       </div>
       <div class="normal-price">5,000 د.ع</div>
@@ -545,7 +650,7 @@ body {
   </div>
 
   <!-- قسم العروض -->
-  <div id="offers" class="section-title">🔥 قائمة العروض الحصرية</div>
+  <div id="offers" class="section-title">🎁 قائمة العروض الحصرية</div>
   
   <div class="item-card">
     <div class="item-info">
@@ -599,7 +704,7 @@ body {
     </div>
   </div>
 
-  <!-- خانة التاكو الرئيسية المحدثة (أزرار جانبية لحم ودجاج) -->
+  <!-- خانة التاكو الرئيسية -->
   <div id="tacos" class="section-title">🌮 التاكو (TACOS)</div>
   
   <div class="item-card">
@@ -607,15 +712,13 @@ body {
       <h3>تاكو (3 قطع)</h3>
       <p>3 قطع تاكو محشوّة مع خس طازج، جبنة موزريلا، وصوص 964 المميز</p>
       
-      <!-- أزرار اختيار اللحم أو الدجاج جنباً إلى جنب -->
       <div class="variant-group">
         <button type="button" class="variant-btn active" id="btn_meat" onclick="setMainTacoType('meat')">🥩 لحم (6,000)</button>
         <button type="button" class="variant-btn" id="btn_chicken" onclick="setMainTacoType('chicken')">🍗 دجاج (5,500)</button>
       </div>
 
-      <!-- إضافات وإزالات سريعة -->
       <div class="extras-box">
-        <label class="extra-option"><input type="checkbox" id="extra_cheese"> جبن زيادة (+500)</label>
+        <label class="extra-option"><input type="checkbox" id="extra_cheese" onchange="updateTotal()"> جبن زيادة (+500)</label>
         <label class="extra-option"><input type="checkbox" id="extra_spicy"> صوص سبايسي</label>
         <label class="extra-option"><input type="checkbox" id="no_onion"> بدون بصل</label>
         <label class="extra-option"><input type="checkbox" id="no_jalapeno"> بدون هالبينو</label>
@@ -729,7 +832,7 @@ body {
     </div>
   </div>
 
-  <!-- خانة الريزو وحد -->
+  <!-- خانة الريزو -->
   <div id="rizo" class="section-title">🍛 خانة الريزو (مع كولا)</div>
   
   <div class="item-card">
@@ -939,27 +1042,44 @@ body {
 
 </div>
 
-<div style="height: 150px;"></div>
+<div style="height: 155px;"></div>
 
 <div class="footer">
   <!-- العداد الإلكتروني الفوري -->
   <div class="live-counter">
-    <span>🛒 عدد القطع: <strong id="totalCount">0</strong></span>
+    <span>🎄 عدد القطع: <strong id="totalCount">0</strong></span>
     <span>💵 المجموع: <strong id="totalPrice">0</strong> د.ع</span>
   </div>
 
   <div class="delivery-box">
-    <span>📍 التوصيل أو الاستلام:</span>
+    <span>🛵 التوصيل أو الاستلام:</span>
     <select id="deliveryFee" onchange="updateTotal()">
       <option value="3000">مركز البصرة (3,000 د.ع)</option>
       <option value="5000">الأقضية والنواحي (5,000 د.ع)</option>
       <option value="0">استلام مباشر من الشاحنة (0)</option>
     </select>
   </div>
-  <button class="btn-order" onclick="sendOrder()">إرسال الطلب عبر الواتساب 📲</button>
+  <button class="btn-order" onclick="sendOrder()">إرسال الطلب عبر الواتساب 🎅📲</button>
 </div>
 
 <script>
+// إنشاء تساقط الثلوج الخفيف
+function createSnowflakes() {
+  const container = document.getElementById('snowContainer');
+  const flakes = ['❄', '❅', '❆', '•'];
+  for (let i = 0; i < 22; i++) {
+    let flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.innerText = flakes[Math.floor(Math.random() * flakes.length)];
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+    flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+    flake.style.animationDelay = (Math.random() * 5) + 's';
+    container.appendChild(flake);
+  }
+}
+createSnowflakes();
+
 let cart = {
   bs_taco: 0, bs_burrito: 0, bs_chipsfries: 0, bs_crispyfries: 0, bs_combo964: 0,
   offer1: 0, offer2: 0, offer3: 0, offer4: 0,
@@ -970,7 +1090,6 @@ let cart = {
   s_cheese: 0, s_spicy: 0, s_ketchup: 0, s_toum: 0, s_bbq: 0, cola: 0, water: 0
 };
 
-// متغيرات لتخزين نوع التاكو (لحم أو دجاج)
 let bsTacoType = 'meat';
 let mainTacoType = 'meat';
 
@@ -1086,6 +1205,7 @@ function updateTotal() {
       let extraPrice = 0;
       if (key === 'bs_taco' && document.getElementById('bs_extra_cheese').checked) extraPrice += 500;
       if (key === 'taco' && document.getElementById('extra_cheese').checked) extraPrice += 500;
+      if (key === 'bs_burrito' && document.getElementById('b_extra_cheese').checked) extraPrice += 500;
       itemsTotal += cart[key] * (basePrice + extraPrice);
     }
   }
@@ -1099,8 +1219,8 @@ function updateTotal() {
 function shareMenu() {
   if (navigator.share) {
     navigator.share({
-      title: '964 Street Bites | المنيو الرسمي',
-      text: 'تفضل بزيارة المنيو الخاص بشاحنة 964 Street Bites واطلب ألذ الوجبات 🌮🍔',
+      title: '964 Street Bites | منيو الكرسمس 🎄',
+      text: 'تفضل بزيارة منيو الكرسمس الخاص بشاحنة 964 Street Bites واطلب ألذ الوجبات 🌮🍔🎅',
       url: window.location.href,
     }).catch(() => {});
   } else {
@@ -1109,7 +1229,6 @@ function shareMenu() {
   }
 }
 
-// فحص حالة الشاحنة تلقائياً (من 6 مساءً إلى 2 صباحاً)
 function checkShopStatus() {
   const now = new Date();
   const hour = now.getHours();
@@ -1126,7 +1245,7 @@ function checkShopStatus() {
 checkShopStatus();
 
 function sendOrder() {
-  let message = "مرحباً 964 Street Bites، أطلب الآتي:%0A----------------------------%0A";
+  let message = "🎄 مرحباً 964 Street Bites، أطلب الآتي:%0A----------------------------%0A";
   let itemsTotal = 0;
   
   for (let key in cart) {
@@ -1151,6 +1270,11 @@ function sendOrder() {
         if (document.getElementById('no_onion').checked) { optionsText += " - بدون بصل"; }
         if (document.getElementById('no_jalapeno').checked) { optionsText += " - بدون هالبينو"; }
         optionsText += ")";
+      } else if (key === 'bs_burrito') {
+        let bOpts = [];
+        if (document.getElementById('b_extra_cheese').checked) { extraPrice += 500; bOpts.push("+ جبن زيادة"); }
+        if (document.getElementById('b_no_pickles').checked) { bOpts.push("- بدون مخلل"); }
+        if (bOpts.length > 0) optionsText += ` (${bOpts.join(" ")})`;
       }
 
       let itemTotal = cart[key] * (basePrice + extraPrice);
@@ -1181,7 +1305,6 @@ function sendOrder() {
   window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
 }
 
-/* جافاسكريبت السلايدر لتقليب الصور تلقائياً */
 let slideIndex = 0;
 showSlides();
 
