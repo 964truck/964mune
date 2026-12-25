@@ -404,6 +404,286 @@ body {
   color: var(--xmas-red);
 }
 
+/* ====== تنسيقات قسم اصنع برغرك بنفسك ====== */
+.builder-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 15px;
+  border: 2px dashed var(--xmas-red);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 15px;
+}
+.burger-stage {
+  background: radial-gradient(circle at center, #fffdf9 0%, #ebe3d5 100%);
+  border: 2px solid var(--xmas-gold);
+  border-radius: 12px;
+  padding: 25px 10px 20px 10px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+.burger-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 240px;
+  gap: 2px;
+  transition: all 0.3s ease;
+}
+.burger-layers-container {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  width: 100%;
+  gap: 2px;
+}
+/* أنيميشن نزول الطبقات */
+@keyframes dropIn {
+  0% { transform: translateY(-25px) scale(0.9); opacity: 0; }
+  70% { transform: translateY(3px) scale(1.03); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.b-layer {
+  animation: dropIn 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* الصمون العلوي والسفلي */
+.bun-top {
+  width: 82%;
+  height: 44px;
+  background: linear-gradient(180deg, #e5a957 0%, #c87e28 100%);
+  border-radius: 80px 80px 10px 10px;
+  box-shadow: inset 0 -6px 8px rgba(0,0,0,0.18), 0 3px 5px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 20;
+}
+.bun-top::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 22%;
+  width: 7px; height: 4px;
+  background: #fdf3dc;
+  border-radius: 50%;
+  transform: rotate(-15deg);
+  box-shadow: 25px -3px 0 #fdf3dc, 55px 2px 0 #fdf3dc, 85px -4px 0 #fdf3dc, 12px 10px 0 #fdf3dc, 42px 12px 0 #fdf3dc, 72px 10px 0 #fdf3dc;
+}
+.bun-bottom {
+  width: 84%;
+  height: 22px;
+  background: linear-gradient(180deg, #d89844 0%, #a9671e 100%);
+  border-radius: 8px 8px 22px 22px;
+  box-shadow: inset 0 4px 6px rgba(0,0,0,0.12), 0 5px 8px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+/* أشكال المكونات */
+.layer-beef {
+  width: 86%;
+  height: 18px;
+  background: linear-gradient(180deg, #633721 0%, #3d1e10 100%);
+  border-radius: 10px;
+  box-shadow: inset 0 -3px 5px rgba(0,0,0,0.45), 0 2px 3px rgba(0,0,0,0.25);
+}
+.layer-crispy {
+  width: 88%;
+  height: 22px;
+  background: linear-gradient(180deg, #e09e33 0%, #b56f14 100%);
+  border-radius: 8px 14px 8px 14px;
+  border: 1.5px dashed #8a4f0a;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+.layer-cheese {
+  width: 85%;
+  height: 8px;
+  background: linear-gradient(90deg, #ffcc00, #ffae00);
+  border-radius: 3px;
+  box-shadow: 0 2px 2px rgba(0,0,0,0.15);
+}
+.layer-cheese::after {
+  content: '';
+  position: absolute;
+  bottom: -6px; left: 18%;
+  width: 14px; height: 8px;
+  background: #ffae00;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 80px -1px 0 #ffbe00;
+}
+.layer-lettuce {
+  width: 90%;
+  height: 10px;
+  background: linear-gradient(180deg, #68c945 0%, #3e8e23 100%);
+  border-radius: 10px;
+  box-shadow: 0 2px 2px rgba(0,0,0,0.15);
+}
+.layer-tomato {
+  width: 78%;
+  height: 9px;
+  background: linear-gradient(180deg, #f23c30 0%, #b81d24 100%);
+  border-radius: 6px;
+}
+.layer-pickles {
+  width: 76%;
+  height: 7px;
+  display: flex;
+  justify-content: space-around;
+}
+.layer-pickles span {
+  width: 24%;
+  height: 7px;
+  background: #4e6e2d;
+  border: 1px solid #2e4219;
+  border-radius: 6px;
+}
+.layer-onion {
+  width: 76%;
+  height: 6px;
+  background: linear-gradient(90deg, #f5e6f7 0%, #9b4dca 50%, #f5e6f7 100%);
+  border-radius: 5px;
+}
+.layer-jalapeno {
+  width: 74%;
+  height: 7px;
+  display: flex;
+  justify-content: space-evenly;
+}
+.layer-jalapeno span {
+  width: 18%;
+  height: 7px;
+  background: #2e7d32;
+  border-radius: 50%;
+  border: 1px solid #1b5e20;
+}
+.layer-sauce {
+  width: 78%;
+  height: 6px;
+  border-radius: 10px;
+}
+.sauce-964 { background: #e87a3e; }
+.sauce-cheese { background: #ffd000; }
+.sauce-bbq { background: #5c1e16; }
+.sauce-spicy { background: #d91c1c; }
+.sauce-ketchup { background: #c91818; }
+.sauce-mayo { background: #fff9e6; border: 1px solid #ddd; }
+
+.builder-group-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--main-green);
+  margin: 12px 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.builder-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  gap: 7px;
+}
+.b-btn {
+  background: #fff;
+  border: 1.5px solid #d4af37;
+  color: var(--text-dark);
+  padding: 7px 6px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: 0.15s;
+}
+.b-btn span.b-price {
+  color: var(--xmas-red);
+  font-size: 10px;
+}
+.b-btn:active {
+  transform: scale(0.95);
+}
+.b-btn.selected {
+  background: var(--main-green);
+  color: #fff;
+  border-color: var(--xmas-gold);
+}
+.b-btn.selected span.b-price {
+  color: #ffd700;
+}
+
+.builder-summary {
+  background: #f5efe4;
+  border: 1px solid #d4af37;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 12px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.builder-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.btn-add-burger {
+  flex: 1;
+  background: linear-gradient(90deg, var(--main-green), var(--accent-green));
+  color: #fff;
+  border: 1.5px solid var(--xmas-gold);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-reset-burger {
+  background: #fff;
+  color: var(--xmas-red);
+  border: 1.5px solid var(--xmas-red);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.custom-burgers-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.custom-burger-item {
+  background: #fff;
+  border: 1px solid var(--xmas-gold);
+  border-right: 4px solid var(--main-green);
+  padding: 8px 10px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+.btn-remove-cb {
+  background: var(--xmas-red);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
 /* خانة الطلب المسبق والملاحظات */
 .options-container {
   max-width: 650px;
@@ -551,6 +831,7 @@ body {
 
 <!-- أزرار التنقل السريع بالأعلى -->
 <div class="nav-categories">
+  <a href="#build-burger" class="nav-btn">🍔 اصنع برغرك</a>
   <a href="#bestsellers" class="nav-btn">🎄 الأكثر مبيعاً</a>
   <a href="#offers" class="nav-btn">🎁 العروض</a>
   <a href="#tacos" class="nav-btn">🌮 التاكو</a>
@@ -563,6 +844,108 @@ body {
 </div>
 
 <div class="container">
+
+  <!-- ====== قسم اصنع برغرك بنفسك ====== -->
+  <div id="build-burger" class="section-title">🍔 اصنع برغرك بنفسك (عرض تفاعلي)</div>
+  <div class="builder-card">
+    <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-bottom:8px;">
+      اضغط على المكونات بالأسفل لبناء برغرك طبقة فوق طبقة! (تقدر تضيف أكثر من شريحة)
+    </div>
+
+    <!-- مسرح عرض البرغر التفاعلي -->
+    <div class="burger-stage">
+      <div class="burger-stack">
+        <div class="bun-top"></div>
+        <div id="burgerLayers" class="burger-layers-container"></div>
+        <div class="bun-bottom"></div>
+      </div>
+    </div>
+
+    <!-- 1. الأساس: لحم أو كرسبي دجاج -->
+    <div class="builder-group-title">🥩 1. اختر الشريحة (الأساس - يمكنك الإضافة أكثر من مرة)</div>
+    <div class="builder-options-grid">
+      <button type="button" class="b-btn" onclick="addBurgerLayer('beef', 'شريحة لحم', 2500)">
+        <span>🥩 شريحة لحم</span>
+        <span class="b-price">+2,500 د.ع</span>
+      </button>
+      <button type="button" class="b-btn" onclick="addBurgerLayer('crispy', 'كرسبي دجاج', 2500)">
+        <span>🍗 كرسبي دجاج</span>
+        <span class="b-price">+2,500 د.ع</span>
+      </button>
+    </div>
+
+    <!-- 2. الجبن والخضار -->
+    <div class="builder-group-title">🧀 2. الجبن والخضار والإضافات</div>
+    <div class="builder-options-grid">
+      <button type="button" class="b-btn" onclick="addBurgerLayer('cheese', 'جبن شيدر', 500)">
+        <span>🧀 جبن شيدر</span>
+        <span class="b-price">+500 د.ع</span>
+      </button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'lettuce', 'خس', 0)">
+        <span>🥬 خس طازج</span>
+        <span class="b-price">مجاني</span>
+      </button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'tomato', 'طماطة', 0)">
+        <span>🍅 طماطة</span>
+        <span class="b-price">مجاني</span>
+      </button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'pickles', 'مخلل', 0)">
+        <span>🥒 مخلل</span>
+        <span class="b-price">مجاني</span>
+      </button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'onion', 'بصل', 0)">
+        <span>🧅 بصل</span>
+        <span class="b-price">مجاني</span>
+      </button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'jalapeno', 'هالبينو', 0)">
+        <span>🌶️ هالبينو</span>
+        <span class="b-price">مجاني</span>
+      </button>
+    </div>
+
+    <!-- 3. الصوصات -->
+    <div class="builder-group-title">🥣 3. الصوصات</div>
+    <div class="builder-options-grid">
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-964', 'صوص 964 الخاص', 500)">
+        <span>✨ صوص 964</span>
+        <span class="b-price">+500 د.ع</span>
+      </button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-cheese', 'صوص جبن', 500)">
+        <span>🧀 صوص جبن</span>
+        <span class="b-price">+500 د.ع</span>
+      </button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-bbq', 'باربكيو', 500)">
+        <span>🥩 باربكيو</span>
+        <span class="b-price">+500 د.ع</span>
+      </button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-spicy', 'سبايسي', 500)">
+        <span>🌶️ سبايسي</span>
+        <span class="b-price">+500 د.ع</span>
+      </button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-ketchup', 'كاتشب', 0)">
+        <span>🍅 كاتشب</span>
+        <span class="b-price">مجاني</span>
+      </button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-mayo', 'مايونيز', 0)">
+        <span>🤍 مايونيز</span>
+        <span class="b-price">مجاني</span>
+      </button>
+    </div>
+
+    <!-- ملخص البرغر الحالي -->
+    <div class="builder-summary">
+      <span>💰 سعر البرغر (شامل الصمون 1,000 د.ع): <strong id="builderPrice" style="color:var(--xmas-red);">1,000 د.ع</strong></span>
+      <span id="builderCountText" style="color:var(--text-muted); font-size:11px;">(صمون فقط)</span>
+    </div>
+
+    <div class="builder-actions">
+      <button type="button" class="btn-add-burger" onclick="addCustomBurgerToCart()">➕ إضافة البرغر للسلة</button>
+      <button type="button" class="btn-reset-burger" onclick="resetBurger()">🗑️ مسح</button>
+    </div>
+
+    <!-- قائمة البرغرات المضافة للسلة -->
+    <div id="customBurgersList" class="custom-burgers-list"></div>
+  </div>
   
   <!-- قسم الأكثر مبيعاً -->
   <div id="bestsellers" class="section-title">🎄 الأكثر مبيعاً في 964</div>
@@ -1080,6 +1463,119 @@ function createSnowflakes() {
 }
 createSnowflakes();
 
+// ====== منطق قسم اصنع برغرك بنفسك ======
+const BASE_BUN_PRICE = 1000;
+let currentBurgerLayers = [];
+let customBurgersCart = [];
+
+function addBurgerLayer(type, name, price) {
+  currentBurgerLayers.push({ type, name, price });
+  renderBurgerVisual();
+}
+
+function toggleBurgerLayer(btn, type, name, price) {
+  const existingIdx = currentBurgerLayers.findIndex(item => item.type === type);
+  if (existingIdx !== -1) {
+    currentBurgerLayers.splice(existingIdx, 1);
+    btn.classList.remove('selected');
+  } else {
+    currentBurgerLayers.push({ type, name, price });
+    btn.classList.add('selected');
+  }
+  renderBurgerVisual();
+}
+
+function renderBurgerVisual() {
+  const container = document.getElementById('burgerLayers');
+  container.innerHTML = '';
+  let total = BASE_BUN_PRICE;
+
+  currentBurgerLayers.forEach(layer => {
+    total += layer.price;
+    const el = document.createElement('div');
+    el.className = 'b-layer ';
+    if (layer.type === 'beef') el.className += 'layer-beef';
+    else if (layer.type === 'crispy') el.className += 'layer-crispy';
+    else if (layer.type === 'cheese') el.className += 'layer-cheese';
+    else if (layer.type === 'lettuce') el.className += 'layer-lettuce';
+    else if (layer.type === 'tomato') el.className += 'layer-tomato';
+    else if (layer.type === 'onion') el.className += 'layer-onion';
+    else if (layer.type === 'pickles') {
+      el.className += 'layer-pickles';
+      el.innerHTML = '<span></span><span></span><span></span>';
+    } else if (layer.type === 'jalapeno') {
+      el.className += 'layer-jalapeno';
+      el.innerHTML = '<span></span><span></span><span></span>';
+    } else if (layer.type.startsWith('sauce-')) {
+      el.className += 'layer-sauce ' + layer.type;
+    }
+    container.appendChild(el);
+  });
+
+  document.getElementById('builderPrice').innerText = total.toLocaleString() + ' د.ع';
+  document.getElementById('builderCountText').innerText =
+    currentBurgerLayers.length > 0 ? `(${currentBurgerLayers.length} إضافات)` : '(صمون فقط)';
+}
+
+function resetBurger() {
+  currentBurgerLayers = [];
+  document.querySelectorAll('.b-btn.selected').forEach(b => b.classList.remove('selected'));
+  renderBurgerVisual();
+}
+
+function addCustomBurgerToCart() {
+  if (currentBurgerLayers.length === 0) {
+    alert('الرجاء إضافة شريحة لحم أو كرسبي دجاج ومكونات للبرغر أولاً!');
+    return;
+  }
+  const hasProtein = currentBurgerLayers.some(l => l.type === 'beef' || l.type === 'crispy');
+  if (!hasProtein) {
+    alert('اختر شريحة لحم أو كرسبي دجاج واحدة على الأقل لبناء البرغر!');
+    return;
+  }
+
+  let total = BASE_BUN_PRICE;
+  const counts = {};
+  currentBurgerLayers.forEach(l => {
+    total += l.price;
+    counts[l.name] = (counts[l.name] || 0) + 1;
+  });
+
+  const desc = Object.entries(counts)
+    .map(([name, qty]) => (qty > 1 ? `${qty}× ${name}` : name))
+    .join(' + ');
+
+  customBurgersCart.push({ desc, price: total });
+  renderCustomBurgersList();
+  resetBurger();
+  updateTotal();
+}
+
+function removeCustomBurger(index) {
+  customBurgersCart.splice(index, 1);
+  renderCustomBurgersList();
+  updateTotal();
+}
+
+function renderCustomBurgersList() {
+  const list = document.getElementById('customBurgersList');
+  list.innerHTML = '';
+  customBurgersCart.forEach((b, i) => {
+    const div = document.createElement('div');
+    div.className = 'custom-burger-item';
+    div.innerHTML = `
+      <div>
+        <strong>🍔 برغر مخصص #${i + 1}</strong><br>
+        <span style="color:#555; font-size:11px;">${b.desc}</span><br>
+        <strong style="color:var(--xmas-red);">${b.price.toLocaleString()} د.ع</strong>
+      </div>
+      <button type="button" class="btn-remove-cb" onclick="removeCustomBurger(${i})">حذف</button>
+    `;
+    list.appendChild(div);
+  });
+}
+
+// ====== باقي منطق السلة ======
 let cart = {
   bs_taco: 0, bs_burrito: 0, bs_chipsfries: 0, bs_crispyfries: 0, bs_combo964: 0,
   offer1: 0, offer2: 0, offer3: 0, offer4: 0,
@@ -1196,8 +1692,9 @@ function changeQty(item, delta) {
 }
 
 function updateTotal() {
-  let count = 0;
-  let itemsTotal = 0;
+  let count = customBurgersCart.length;
+  let itemsTotal = customBurgersCart.reduce((sum, b) => sum + b.price, 0);
+
   for (let key in cart) {
     if (cart[key] > 0) {
       count += cart[key];
@@ -1247,6 +1744,11 @@ checkShopStatus();
 function sendOrder() {
   let message = "🎄 مرحباً 964 Street Bites، أطلب الآتي:%0A----------------------------%0A";
   let itemsTotal = 0;
+
+  customBurgersCart.forEach((b, i) => {
+    message += `🍔 برغر مخصص #${i + 1} (${b.desc}): ${b.price} د.ع%0A`;
+    itemsTotal += b.price;
+  });
   
   for (let key in cart) {
     if (cart[key] > 0) {
