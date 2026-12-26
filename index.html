@@ -290,6 +290,28 @@ body {
   position: relative;
   flex-wrap: wrap;
   gap: 10px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(15, 46, 34, 0.14);
+  border-color: var(--xmas-gold);
+}
+.item-card:active {
+  transform: scale(0.99);
+}
+.tap-hint {
+  display: inline-block;
+  font-size: 10px;
+  color: var(--accent-green);
+  background: #edf5f1;
+  border: 1px solid rgba(27, 77, 62, 0.25);
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-right: 6px;
+  font-weight: bold;
+  vertical-align: middle;
 }
 .item-info {
   flex: 1;
@@ -443,7 +465,6 @@ body {
   width: 100%;
   gap: 2px;
 }
-/* أنيميشن نزول الطبقات */
 @keyframes dropIn {
   0% { transform: translateY(-25px) scale(0.9); opacity: 0; }
   70% { transform: translateY(3px) scale(1.03); opacity: 1; }
@@ -455,7 +476,6 @@ body {
   position: relative;
 }
 
-/* الصمون العلوي والسفلي */
 .bun-top {
   width: 82%;
   height: 44px;
@@ -484,7 +504,6 @@ body {
   z-index: 1;
 }
 
-/* أشكال المكونات */
 .layer-beef {
   width: 86%;
   height: 18px;
@@ -710,6 +729,135 @@ body {
   border-color: var(--main-green);
 }
 
+/* ====== نافذة تفاصيل الآيتم التفاعلية ====== */
+.item-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 30, 22, 0.72);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 15px;
+  animation: fadeInOverlay 0.2s ease;
+}
+.item-modal-overlay.show {
+  display: flex;
+}
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.item-modal-box {
+  background: var(--card-bg);
+  width: 100%;
+  max-width: 400px;
+  border-radius: 18px;
+  border: 2.5px solid var(--xmas-gold);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  position: relative;
+  animation: popInModal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes popInModal {
+  0% { transform: scale(0.85) translateY(20px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.modal-header {
+  background: linear-gradient(135deg, var(--main-green) 0%, var(--accent-green) 60%, var(--xmas-dark-red) 100%);
+  color: #fff;
+  padding: 22px 18px 18px 18px;
+  text-align: center;
+  border-bottom: 3px solid var(--xmas-gold);
+  position: relative;
+}
+.modal-close-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--xmas-gold);
+  background: var(--xmas-red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-icon {
+  font-size: 46px;
+  display: inline-block;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+}
+.modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+}
+.modal-price-badge {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--xmas-red);
+  color: #fff;
+  border: 1.5px solid var(--xmas-gold);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.modal-body {
+  padding: 18px;
+}
+.modal-desc {
+  margin: 0 0 14px 0;
+  font-size: 13px;
+  color: var(--text-dark);
+  line-height: 1.6;
+  text-align: center;
+}
+.modal-ingredients-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--main-green);
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.modal-ingredients-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.ing-tag {
+  background: #f5efe4;
+  color: var(--main-green);
+  border: 1px solid var(--xmas-gold);
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.modal-close-action {
+  width: 100%;
+  background: var(--main-green);
+  color: #fff;
+  border: 1.5px solid var(--xmas-gold);
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
 /* قسم التوصيل والعداد الإلكتروني في الفوتر */
 .footer {
   position: fixed;
@@ -777,10 +925,8 @@ body {
 </head>
 <body>
 
-<!-- حاوية تساقط الثلوج -->
 <div class="snow-container" id="snowContainer"></div>
 
-<!-- شريط تهنئة الكرسمس -->
 <div class="xmas-top-banner">
   🎄 أجواء الكرسمس والسنة الجديدة في 964 Street Bites ❄️🎅
 </div>
@@ -791,7 +937,6 @@ body {
   <div class="working-hours">⏰ أوقات العمل: من 6:00 مساءً إلى 2:00 صباحاً</div>
 </div>
 
-<!-- أضواء الكرسمس -->
 <div class="xmas-lights">
   <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
   <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
@@ -799,7 +944,6 @@ body {
   <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
 </div>
 
-<!-- شريط حالة الشاحنة والروابط المباشرة -->
 <div class="info-bar">
   <div class="badge-status" id="shopStatus">🟢 الشاحنة مفتوحة الآن</div>
   <a href="https://instagram.com/964truck" target="_blank" class="social-btn">📸 انستغرام</a>
@@ -808,28 +952,17 @@ body {
   <a href="tel:07722202416" class="social-btn">📞 07722202416</a>
 </div>
 
-<!-- زر مشاركة المنيو -->
 <div class="share-banner">
   <button class="btn-share" onclick="shareMenu()">🎁 شارك منيو الكرسمس مع أصدقائك</button>
 </div>
 
-<!-- سلايدر الصور المتحركة -->
 <div class="slideshow-container">
-  <div class="slide fade">
-    <img src="964Deal.PNG" alt="عروض 964">
-  </div>
-  <div class="slide fade">
-    <img src="Burrito.jpg.PNG" alt="وجبة 964">
-  </div>
-  <div class="slide fade">
-    <img src="Mune.jpg.jpg" alt="وجبة 964">
-  </div>
-  <div class="slide fade">
-    <img src="Taco.jpg.PNG" alt="وجبة 964">
-  </div>
+  <div class="slide fade"><img src="964Deal.PNG" alt="عروض 964"></div>
+  <div class="slide fade"><img src="Burrito.jpg.PNG" alt="وجبة 964"></div>
+  <div class="slide fade"><img src="Mune.jpg.jpg" alt="وجبة 964"></div>
+  <div class="slide fade"><img src="Taco.jpg.PNG" alt="وجبة 964"></div>
 </div>
 
-<!-- أزرار التنقل السريع بالأعلى -->
 <div class="nav-categories">
   <a href="#build-burger" class="nav-btn">🍔 اصنع برغرك</a>
   <a href="#bestsellers" class="nav-btn">🎄 الأكثر مبيعاً</a>
@@ -845,14 +978,11 @@ body {
 
 <div class="container">
 
-  <!-- ====== قسم اصنع برغرك بنفسك ====== -->
   <div id="build-burger" class="section-title">🍔 اصنع برغرك بنفسك (عرض تفاعلي)</div>
   <div class="builder-card">
     <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-bottom:8px;">
       اضغط على المكونات بالأسفل لبناء برغرك طبقة فوق طبقة! (تقدر تضيف أكثر من شريحة)
     </div>
-
-    <!-- مسرح عرض البرغر التفاعلي -->
     <div class="burger-stage">
       <div class="burger-stack">
         <div class="bun-top"></div>
@@ -860,113 +990,55 @@ body {
         <div class="bun-bottom"></div>
       </div>
     </div>
-
-    <!-- 1. الأساس: لحم أو كرسبي دجاج -->
     <div class="builder-group-title">🥩 1. اختر الشريحة (الأساس - يمكنك الإضافة أكثر من مرة)</div>
     <div class="builder-options-grid">
-      <button type="button" class="b-btn" onclick="addBurgerLayer('beef', 'شريحة لحم', 2500)">
-        <span>🥩 شريحة لحم</span>
-        <span class="b-price">+2,500 د.ع</span>
-      </button>
-      <button type="button" class="b-btn" onclick="addBurgerLayer('crispy', 'كرسبي دجاج', 2500)">
-        <span>🍗 كرسبي دجاج</span>
-        <span class="b-price">+2,500 د.ع</span>
-      </button>
+      <button type="button" class="b-btn" onclick="addBurgerLayer('beef', 'شريحة لحم', 2500)"><span>🥩 شريحة لحم</span><span class="b-price">+2,500 د.ع</span></button>
+      <button type="button" class="b-btn" onclick="addBurgerLayer('crispy', 'كرسبي دجاج', 2500)"><span>🍗 كرسبي دجاج</span><span class="b-price">+2,500 د.ع</span></button>
     </div>
-
-    <!-- 2. الجبن والخضار -->
     <div class="builder-group-title">🧀 2. الجبن والخضار والإضافات</div>
     <div class="builder-options-grid">
-      <button type="button" class="b-btn" onclick="addBurgerLayer('cheese', 'جبن شيدر', 500)">
-        <span>🧀 جبن شيدر</span>
-        <span class="b-price">+500 د.ع</span>
-      </button>
-      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'lettuce', 'خس', 0)">
-        <span>🥬 خس طازج</span>
-        <span class="b-price">مجاني</span>
-      </button>
-      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'tomato', 'طماطة', 0)">
-        <span>🍅 طماطة</span>
-        <span class="b-price">مجاني</span>
-      </button>
-      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'pickles', 'مخلل', 0)">
-        <span>🥒 مخلل</span>
-        <span class="b-price">مجاني</span>
-      </button>
-      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'onion', 'بصل', 0)">
-        <span>🧅 بصل</span>
-        <span class="b-price">مجاني</span>
-      </button>
-      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'jalapeno', 'هالبينو', 0)">
-        <span>🌶️ هالبينو</span>
-        <span class="b-price">مجاني</span>
-      </button>
+      <button type="button" class="b-btn" onclick="addBurgerLayer('cheese', 'جبن شيدر', 500)"><span>🧀 جبن شيدر</span><span class="b-price">+500 د.ع</span></button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'lettuce', 'خس', 0)"><span>🥬 خس طازج</span><span class="b-price">مجاني</span></button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'tomato', 'طماطة', 0)"><span>🍅 طماطة</span><span class="b-price">مجاني</span></button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'pickles', 'مخلل', 0)"><span>🥒 مخلل</span><span class="b-price">مجاني</span></button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'onion', 'بصل', 0)"><span>🧅 بصل</span><span class="b-price">مجاني</span></button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'jalapeno', 'هالبينو', 0)"><span>🌶️ هالبينو</span><span class="b-price">مجاني</span></button>
     </div>
-
-    <!-- 3. الصوصات -->
     <div class="builder-group-title">🥣 3. الصوصات</div>
     <div class="builder-options-grid">
-      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-964', 'صوص 964 الخاص', 500)">
-        <span>✨ صوص 964</span>
-        <span class="b-price">+500 د.ع</span>
-      </button>
-      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-cheese', 'صوص جبن', 500)">
-        <span>🧀 صوص جبن</span>
-        <span class="b-price">+500 د.ع</span>
-      </button>
-      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-bbq', 'باربكيو', 500)">
-        <span>🥩 باربكيو</span>
-        <span class="b-price">+500 د.ع</span>
-      </button>
-      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-spicy', 'سبايسي', 500)">
-        <span>🌶️ سبايسي</span>
-        <span class="b-price">+500 د.ع</span>
-      </button>
-      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-ketchup', 'كاتشب', 0)">
-        <span>🍅 كاتشب</span>
-        <span class="b-price">مجاني</span>
-      </button>
-      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-mayo', 'مايونيز', 0)">
-        <span>🤍 مايونيز</span>
-        <span class="b-price">مجاني</span>
-      </button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-964', 'صوص 964 الخاص', 500)"><span>✨ صوص 964</span><span class="b-price">+500 د.ع</span></button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-cheese', 'صوص جبن', 500)"><span>🧀 صوص جبن</span><span class="b-price">+500 د.ع</span></button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-bbq', 'باربكيو', 500)"><span>🥩 باربكيو</span><span class="b-price">+500 د.ع</span></button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-spicy', 'سبايسي', 500)"><span>🌶️ سبايسي</span><span class="b-price">+500 د.ع</span></button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-ketchup', 'كاتشب', 0)"><span>🍅 كاتشب</span><span class="b-price">مجاني</span></button>
+      <button type="button" class="b-btn" onclick="toggleBurgerLayer(this, 'sauce-mayo', 'مايونيز', 0)"><span>🤍 مايونيز</span><span class="b-price">مجاني</span></button>
     </div>
-
-    <!-- ملخص البرغر الحالي -->
     <div class="builder-summary">
       <span>💰 سعر البرغر (شامل الصمون 1,000 د.ع): <strong id="builderPrice" style="color:var(--xmas-red);">1,000 د.ع</strong></span>
       <span id="builderCountText" style="color:var(--text-muted); font-size:11px;">(صمون فقط)</span>
     </div>
-
     <div class="builder-actions">
       <button type="button" class="btn-add-burger" onclick="addCustomBurgerToCart()">➕ إضافة البرغر للسلة</button>
       <button type="button" class="btn-reset-burger" onclick="resetBurger()">🗑️ مسح</button>
     </div>
-
-    <!-- قائمة البرغرات المضافة للسلة -->
     <div id="customBurgersList" class="custom-burgers-list"></div>
   </div>
-  
-  <!-- قسم الأكثر مبيعاً -->
-  <div id="bestsellers" class="section-title">🎄 الأكثر مبيعاً في 964</div>
 
+  <div id="bestsellers" class="section-title">🎄 الأكثر مبيعاً في 964</div>
   <div class="item-card">
     <div class="item-info">
       <h3>تاكو (3 قطع)</h3>
       <p>3 قطع تاكو طازجة مع خس، جبنة موزريلا، وصوص 964 المميز</p>
-      
       <div class="variant-group">
         <button type="button" class="variant-btn active" id="bs_btn_meat" onclick="setBestsellerType('meat')">🥩 لحم (6,000)</button>
         <button type="button" class="variant-btn" id="bs_btn_chicken" onclick="setBestsellerType('chicken')">🍗 دجاج (5,500)</button>
       </div>
-
       <div class="extras-box">
         <label class="extra-option"><input type="checkbox" id="bs_extra_cheese" onchange="updateTotal()"> جبن زيادة (+500)</label>
         <label class="extra-option"><input type="checkbox" id="bs_extra_spicy"> صوص سبايسي</label>
         <label class="extra-option"><input type="checkbox" id="bs_no_onion"> بدون بصل</label>
         <label class="extra-option"><input type="checkbox" id="bs_no_jalapeno"> بدون هالبينو</label>
       </div>
-
       <div class="normal-price" id="bs_taco_price">6,000 د.ع</div>
     </div>
     <div class="controls">
@@ -994,430 +1066,82 @@ body {
   </div>
 
   <div class="item-card">
-    <div class="item-info">
-      <h3>شيبس فرايز (CHIPS FRIES)</h3>
-      <p>اختر شيبسك المفضل مع اضافات: هالبينو، ذرة، زيتون، جبن شيدر، خس، مخلل</p>
-      <div class="normal-price">3,500 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('bs_chipsfries', -1)">-</button>
-      <span class="qty-num" id="qty-bs_chipsfries">0</span>
-      <button class="btn-qty" onclick="changeQty('bs_chipsfries', 1)">+</button>
-    </div>
+    <div class="item-info"><h3>شيبس فرايز (CHIPS FRIES)</h3><p>اختر شيبسك المفضل مع اضافات: هالبينو، ذرة، زيتون، جبن شيدر، خس، مخلل</p><div class="normal-price">3,500 د.ع</div></div>
+    <div class="controls"><button class="btn-qty" onclick="changeQty('bs_chipsfries', -1)">-</button><span class="qty-num" id="qty-bs_chipsfries">0</span><button class="btn-qty" onclick="changeQty('bs_chipsfries', 1)">+</button></div>
   </div>
 
   <div class="item-card">
-    <div class="item-info">
-      <h3>كريسبي فرايز</h3>
-      <p>اصابع بطاطا ذهبية ومقرمشة مع دجاج كرسبي وجبن ذائب، هالبينو، خيار، وصوص مميز</p>
-      <div class="normal-price">4,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('bs_crispyfries', -1)">-</button>
-      <span class="qty-num" id="qty-bs_crispyfries">0</span>
-      <button class="btn-qty" onclick="changeQty('bs_crispyfries', 1)">+</button>
-    </div>
+    <div class="item-info"><h3>كريسبي فرايز</h3><p>اصابع بطاطا ذهبية ومقرمشة مع دجاج كرسبي وجبن ذائب، هالبينو، خيار، وصوص مميز</p><div class="normal-price">4,000 د.ع</div></div>
+    <div class="controls"><button class="btn-qty" onclick="changeQty('bs_crispyfries', -1)">-</button><span class="qty-num" id="qty-bs_crispyfries">0</span><button class="btn-qty" onclick="changeQty('bs_crispyfries', 1)">+</button></div>
   </div>
 
   <div class="item-card">
-    <div class="item-info">
-      <h3>كومبو 964 (COMBO 964)</h3>
-      <p>تاكو (قطعة واحدة) + كرسبي فرايز + بوريتو + صوص خاص + كولا</p>
-      <div class="normal-price">10,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('bs_combo964', -1)">-</button>
-      <span class="qty-num" id="qty-bs_combo964">0</span>
-      <button class="btn-qty" onclick="changeQty('bs_combo964', 1)">+</button>
-    </div>
+    <div class="item-info"><h3>كومبو 964 (COMBO 964)</h3><p>تاكو (قطعة واحدة) + كرسبي فرايز + بوريتو + صوص خاص + كولا</p><div class="normal-price">10,000 د.ع</div></div>
+    <div class="controls"><button class="btn-qty" onclick="changeQty('bs_combo964', -1)">-</button><span class="qty-num" id="qty-bs_combo964">0</span><button class="btn-qty" onclick="changeQty('bs_combo964', 1)">+</button></div>
   </div>
 
-  <!-- قسم العروض -->
   <div id="offers" class="section-title">🎁 قائمة العروض الحصرية</div>
-  
-  <div class="item-card">
-    <div class="item-info">
-      <h3>العرض الأول (1)</h3>
-      <p>2 زنجر + طبق فنكر بالجبن + 2 ببسي</p>
-      <div class="normal-price">10,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('offer1', -1)">-</button>
-      <span class="qty-num" id="qty-offer1">0</span>
-      <button class="btn-qty" onclick="changeQty('offer1', 1)">+</button>
-    </div>
-  </div>
+  <div class="item-card"><div class="item-info"><h3>العرض الأول (1)</h3><p>2 زنجر + طبق فنكر بالجبن + 2 ببسي</p><div class="normal-price">10,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('offer1', -1)">-</button><span class="qty-num" id="qty-offer1">0</span><button class="btn-qty" onclick="changeQty('offer1', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>العرض الثاني (2)</h3><p>3 قطع تاكو دجاج + 3 قطع تاكو لحم + فنكر + 2 ببسي + 2 صوص</p><div class="normal-price">12,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('offer2', -1)">-</button><span class="qty-num" id="qty-offer2">0</span><button class="btn-qty" onclick="changeQty('offer2', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>العرض الثالث (3)</h3><p>بوريتو فنكر كرسبي + شبس فرايز + صوص + ببسي</p><div class="normal-price">8,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('offer3', -1)">-</button><span class="qty-num" id="qty-offer3">0</span><button class="btn-qty" onclick="changeQty('offer3', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>العرض الرابع (4)</h3><p>كومبير دجاج + شبس فرايز + قدح فنكر + ببسي</p><div class="normal-price">8,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('offer4', -1)">-</button><span class="qty-num" id="qty-offer4">0</span><button class="btn-qty" onclick="changeQty('offer4', 1)">+</button></div></div>
 
-  <div class="item-card">
-    <div class="item-info">
-      <h3>العرض الثاني (2)</h3>
-      <p>3 قطع تاكو دجاج + 3 قطع تاكو لحم + فنكر + 2 ببسي + 2 صوص</p>
-      <div class="normal-price">12,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('offer2', -1)">-</button>
-      <span class="qty-num" id="qty-offer2">0</span>
-      <button class="btn-qty" onclick="changeQty('offer2', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info">
-      <h3>العرض الثالث (3)</h3>
-      <p>بوريتو فنكر كرسبي + شبس فرايز + صوص + ببسي</p>
-      <div class="normal-price">8,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('offer3', -1)">-</button>
-      <span class="qty-num" id="qty-offer3">0</span>
-      <button class="btn-qty" onclick="changeQty('offer3', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info">
-      <h3>العرض الرابع (4)</h3>
-      <p>كومبير دجاج + شبس فرايز + قدح فنكر + ببسي</p>
-      <div class="normal-price">8,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('offer4', -1)">-</button>
-      <span class="qty-num" id="qty-offer4">0</span>
-      <button class="btn-qty" onclick="changeQty('offer4', 1)">+</button>
-    </div>
-  </div>
-
-  <!-- خانة التاكو الرئيسية -->
   <div id="tacos" class="section-title">🌮 التاكو (TACOS)</div>
-  
   <div class="item-card">
     <div class="item-info">
       <h3>تاكو (3 قطع)</h3>
       <p>3 قطع تاكو محشوّة مع خس طازج، جبنة موزريلا، وصوص 964 المميز</p>
-      
       <div class="variant-group">
         <button type="button" class="variant-btn active" id="btn_meat" onclick="setMainTacoType('meat')">🥩 لحم (6,000)</button>
         <button type="button" class="variant-btn" id="btn_chicken" onclick="setMainTacoType('chicken')">🍗 دجاج (5,500)</button>
       </div>
-
       <div class="extras-box">
         <label class="extra-option"><input type="checkbox" id="extra_cheese" onchange="updateTotal()"> جبن زيادة (+500)</label>
         <label class="extra-option"><input type="checkbox" id="extra_spicy"> صوص سبايسي</label>
         <label class="extra-option"><input type="checkbox" id="no_onion"> بدون بصل</label>
         <label class="extra-option"><input type="checkbox" id="no_jalapeno"> بدون هالبينو</label>
       </div>
-
       <div class="normal-price" id="taco_price">6,000 د.ع</div>
     </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('taco', -1)">-</button>
-      <span class="qty-num" id="qty-taco">0</span>
-      <button class="btn-qty" onclick="changeQty('taco', 1)">+</button>
-    </div>
+    <div class="controls"><button class="btn-qty" onclick="changeQty('taco', -1)">-</button><span class="qty-num" id="qty-taco">0</span><button class="btn-qty" onclick="changeQty('taco', 1)">+</button></div>
   </div>
 
-  <!-- خانة البوريتو -->
   <div id="burritos" class="section-title">🌯 البوريتو (BURRITO)</div>
-  
-  <div class="item-card">
-    <div class="item-info">
-      <h3>بوريتو فنكر كرسبي</h3>
-      <p>كرسبي مع فنكر، جبنة الشيدر الذائبة، خس طازج، مخلل، وصوص 964 الخاص</p>
-      <div class="normal-price">5,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('burrito', -1)">-</button>
-      <span class="qty-num" id="qty-burrito">0</span>
-      <button class="btn-qty" onclick="changeQty('burrito', 1)">+</button>
-    </div>
-  </div>
+  <div class="item-card"><div class="item-info"><h3>بوريتو فنكر كرسبي</h3><p>كرسبي مع فنكر، جبنة الشيدر الذائبة، خس طازج، مخلل، وصوص 964 الخاص</p><div class="normal-price">5,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('burrito', -1)">-</button><span class="qty-num" id="qty-burrito">0</span><button class="btn-qty" onclick="changeQty('burrito', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>بوريتو رز دجاج</h3><p>مذاق مميز محشو بالرز الخاص والدجاج وأجود الإضافات والصوص</p><div class="normal-price">7,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('burritoricedchicken', -1)">-</button><span class="qty-num" id="qty-burritoricedchicken">0</span><button class="btn-qty" onclick="changeQty('burritoricedchicken', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>بوريتو رز لحم</h3><p>مذاق مميز محشو بالرز الخاص واللحم وأجود الإضافات والصوص</p><div class="normal-price">8,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('burritoricedmeat', -1)">-</button><span class="qty-num" id="qty-burritoricedmeat">0</span><button class="btn-qty" onclick="changeQty('burritoricedmeat', 1)">+</button></div></div>
 
-  <div class="item-card">
-    <div class="item-info">
-      <h3>بوريتو رز دجاج</h3>
-      <p>مذاق مميز محشو بالرز الخاص والدجاج وأجود الإضافات والصوص</p>
-      <div class="normal-price">7,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('burritoricedchicken', -1)">-</button>
-      <span class="qty-num" id="qty-burritoricedchicken">0</span>
-      <button class="btn-qty" onclick="changeQty('burritoricedchicken', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info">
-      <h3>بوريتو رز لحم</h3>
-      <p>مذاق مميز محشو بالرز الخاص واللحم وأجود الإضافات والصوص</p>
-      <div class="normal-price">8,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('burritoricedmeat', -1)">-</button>
-      <span class="qty-num" id="qty-burritoricedmeat">0</span>
-      <button class="btn-qty" onclick="changeQty('burritoricedmeat', 1)">+</button>
-    </div>
-  </div>
-
-  <!-- خانة الساندويتشات -->
   <div id="sandwiches" class="section-title">🥪 ساندويتشات</div>
-  <div class="item-card">
-    <div class="item-info">
-      <h3>زنجر (ZINGER)</h3>
-      <p>قطع دجاج مقرمشة مع خبز فرنسي طازج وخس طازج وصوصاتنا المميزة</p>
-      <div class="normal-price">4,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('zinger', -1)">-</button>
-      <span class="qty-num" id="qty-zinger">0</span>
-      <button class="btn-qty" onclick="changeQty('zinger', 1)">+</button>
-    </div>
-  </div>
+  <div class="item-card"><div class="item-info"><h3>زنجر (ZINGER)</h3><p>قطع دجاج مقرمشة مع خبز فرنسي طازج وخس طازج وصوصاتنا المميزة</p><div class="normal-price">4,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('zinger', -1)">-</button><span class="qty-num" id="qty-zinger">0</span><button class="btn-qty" onclick="changeQty('zinger', 1)">+</button></div></div>
 
-  <!-- خانة الوجبات الخاصة -->
   <div id="meals" class="section-title">📦 الوجبات الخاصة</div>
-  
-  <div class="item-card">
-    <div class="item-info">
-      <h3>كريسبي بوكس</h3>
-      <p>4 قطع كرسبي، بطاطا فنكر، صوص، كولا</p>
-      <div class="normal-price">7,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('crispybox', -1)">-</button>
-      <span class="qty-num" id="qty-crispybox">0</span>
-      <button class="btn-qty" onclick="changeQty('crispybox', 1)">+</button>
-    </div>
-  </div>
+  <div class="item-card"><div class="item-info"><h3>كريسبي بوكس</h3><p>4 قطع كرسبي، بطاطا فنكر، صوص، كولا</p><div class="normal-price">7,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('crispybox', -1)">-</button><span class="qty-num" id="qty-crispybox">0</span><button class="btn-qty" onclick="changeQty('crispybox', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>كومبو 964 (COMBO 964)</h3><p>تاكو (قطعة واحدة) + كرسبي فرايز + بوريتو + صوص خاص + كولا</p><div class="normal-price">10,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('combo964', -1)">-</button><span class="qty-num" id="qty-combo964">0</span><button class="btn-qty" onclick="changeQty('combo964', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>وجبة المشاركة (SHARING MEAL)</h3><p>2 تاكو دجاج + 2 تاكو لحم + طبق فنكر بالجبن + 2 كولا + 2 صوص</p><div class="normal-price">10,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('sharing', -1)">-</button><span class="qty-num" id="qty-sharing">0</span><button class="btn-qty" onclick="changeQty('sharing', 1)">+</button></div></div>
 
-  <div class="item-card">
-    <div class="item-info">
-      <h3>كومبو 964 (COMBO 964)</h3>
-      <p>تاكو (قطعة واحدة) + كرسبي فرايز + بوريتو + صوص خاص + كولا</p>
-      <div class="normal-price">10,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('combo964', -1)">-</button>
-      <span class="qty-num" id="qty-combo964">0</span>
-      <button class="btn-qty" onclick="changeQty('combo964', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info">
-      <h3>وجبة المشاركة (SHARING MEAL)</h3>
-      <p>2 تاكو دجاج + 2 تاكو لحم + طبق فنكر بالجبن + 2 كولا + 2 صوص</p>
-      <div class="normal-price">10,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('sharing', -1)">-</button>
-      <span class="qty-num" id="qty-sharing">0</span>
-      <button class="btn-qty" onclick="changeQty('sharing', 1)">+</button>
-    </div>
-  </div>
-
-  <!-- خانة الريزو -->
   <div id="rizo" class="section-title">🍛 خانة الريزو (مع كولا)</div>
-  
-  <div class="item-card">
-    <div class="item-info">
-      <h3>ريزو كلاسك + كولا</h3>
-      <p>ريزو دجاج كلاسيكي لذيذ مع علبة كولا</p>
-      <div class="normal-price">5,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('rizoclassic', -1)">-</button>
-      <span class="qty-num" id="qty-rizoclassic">0</span>
-      <button class="btn-qty" onclick="changeQty('rizoclassic', 1)">+</button>
-    </div>
-  </div>
+  <div class="item-card"><div class="item-info"><h3>ريزو كلاسك + كولا</h3><p>ريزو دجاج كلاسيكي لذيذ مع علبة كولا</p><div class="normal-price">5,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('rizoclassic', -1)">-</button><span class="qty-num" id="qty-rizoclassic">0</span><button class="btn-qty" onclick="changeQty('rizoclassic', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>ريزو سبايسي + كولا</h3><p>ريزو دجاج حار ومميز مع علبة كولا</p><div class="normal-price">5,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('rizospicy', -1)">-</button><span class="qty-num" id="qty-rizospicy">0</span><button class="btn-qty" onclick="changeQty('rizospicy', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>ريزو مكس + كولا</h3><p>ريزو دجاج بنكهة مكس خاصة مع علبة كولا</p><div class="normal-price">5,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('rizomix', -1)">-</button><span class="qty-num" id="qty-rizomix">0</span><button class="btn-qty" onclick="changeQty('rizomix', 1)">+</button></div></div>
 
-  <div class="item-card">
-    <div class="item-info">
-      <h3>ريزو سبايسي + كولا</h3>
-      <p>ريزو دجاج حار ومميز مع علبة كولا</p>
-      <div class="normal-price">5,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('rizospicy', -1)">-</button>
-      <span class="qty-num" id="qty-rizospicy">0</span>
-      <button class="btn-qty" onclick="changeQty('rizospicy', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info">
-      <h3>ريزو مكس + كولا</h3>
-      <p>ريزو دجاج بنكهة مكس خاصة مع علبة كولا</p>
-      <div class="normal-price">5,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('rizomix', -1)">-</button>
-      <span class="qty-num" id="qty-rizomix">0</span>
-      <button class="btn-qty" onclick="changeQty('rizomix', 1)">+</button>
-    </div>
-  </div>
-
-  <!-- خانة الفرايز والبطاطا -->
   <div id="fries" class="section-title">🥔 الفرايز والبطاطا</div>
-  
-  <div class="item-card">
-    <div class="item-info">
-      <h3>قدح فنكر</h3>
-      <p>قدح مقرمش من أصابع البطاطا الشهية</p>
-      <div class="normal-price">1,500 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('cupfries', -1)">-</button>
-      <span class="qty-num" id="qty-cupfries">0</span>
-      <button class="btn-qty" onclick="changeQty('cupfries', 1)">+</button>
-    </div>
-  </div>
+  <div class="item-card"><div class="item-info"><h3>قدح فنكر</h3><p>قدح مقرمش من أصابع البطاطا الشهية</p><div class="normal-price">1,500 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('cupfries', -1)">-</button><span class="qty-num" id="qty-cupfries">0</span><button class="btn-qty" onclick="changeQty('cupfries', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>كومبير دجاج (KÜMPIR)</h3><p>بطاطا مشوية بالفرن مع زبد وموزريلا ومحشوّة بالدجاج وأجود الاضافات</p><div class="normal-price">4,500 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('kumpirchicken', -1)">-</button><span class="qty-num" id="qty-kumpirchicken">0</span><button class="btn-qty" onclick="changeQty('kumpirchicken', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>كومبير لحم (KÜMPIR)</h3><p>بطاطا مشوية بالفرن مع زبد وموزريلا ومحشوّة باللحم وأجود الاضافات</p><div class="normal-price">5,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('kumpirmeat', -1)">-</button><span class="qty-num" id="qty-kumpirmeat">0</span><button class="btn-qty" onclick="changeQty('kumpirmeat', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>كريسبي فرايز</h3><p>اصابع بطاطا ذهبية ومقرمشة مع دجاج كرسبي وجبن ذائب، هالبينو، خيار، وصوص مميز</p><div class="normal-price">4,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('crispyfries', -1)">-</button><span class="qty-num" id="qty-crispyfries">0</span><button class="btn-qty" onclick="changeQty('crispyfries', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>برغر فرايز</h3><p>اصابع بطاطا ذهبية ومقرمشة مع شريحة برغر وجبن ذائب، هالبينو، خيار، وصوص مميز</p><div class="normal-price">5,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('burgerfries', -1)">-</button><span class="qty-num" id="qty-burgerfries">0</span><button class="btn-qty" onclick="changeQty('burgerfries', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>شيبس فرايز (CHIPS FRIES)</h3><p>اختر شيبسك المفضل (دريتوس، ليز، جيتوس) مع اضافات: هالبينو، ذرة، زيتون، جبن شيدر، خس، مخلل</p><div class="normal-price">3,500 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('chipsfries', -1)">-</button><span class="qty-num" id="qty-chipsfries">0</span><button class="btn-qty" onclick="changeQty('chipsfries', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>فنكر بالجبن (CHEESE FRIES)</h3><p>اصابع البطاطا المقلية مع جبن الشيدر الذائب</p><div class="normal-price">2,000 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('cheesefries', -1)">-</button><span class="qty-num" id="qty-cheesefries">0</span><button class="btn-qty" onclick="changeQty('cheesefries', 1)">+</button></div></div>
 
-  <div class="item-card">
-    <div class="item-info">
-      <h3>كومبير دجاج (KÜMPIR)</h3>
-      <p>بطاطا مشوية بالفرن مع زبد وموزريلا ومحشوّة بالدجاج وأجود الاضافات</p>
-      <div class="normal-price">4,500 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('kumpirchicken', -1)">-</button>
-      <span class="qty-num" id="qty-kumpirchicken">0</span>
-      <button class="btn-qty" onclick="changeQty('kumpirchicken', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info">
-      <h3>كومبير لحم (KÜMPIR)</h3>
-      <p>بطاطا مشوية بالفرن مع زبد وموزريلا ومحشوّة باللحم وأجود الاضافات</p>
-      <div class="normal-price">5,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('kumpirmeat', -1)">-</button>
-      <span class="qty-num" id="qty-kumpirmeat">0</span>
-      <button class="btn-qty" onclick="changeQty('kumpirmeat', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info">
-      <h3>كريسبي فرايز</h3>
-      <p>اصابع بطاطا ذهبية ومقرمشة مع دجاج كرسبي وجبن ذائب، هالبينو، خيار، وصوص مميز</p>
-      <div class="normal-price">4,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('crispyfries', -1)">-</button>
-      <span class="qty-num" id="qty-crispyfries">0</span>
-      <button class="btn-qty" onclick="changeQty('crispyfries', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info">
-      <h3>برغر فرايز</h3>
-      <p>اصابع بطاطا ذهبية ومقرمشة مع شريحة برغر وجبن ذائب، هالبينو، خيار، وصوص مميز</p>
-      <div class="normal-price">5,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('burgerfries', -1)">-</button>
-      <span class="qty-num" id="qty-burgerfries">0</span>
-      <button class="btn-qty" onclick="changeQty('burgerfries', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info">
-      <h3>شيبس فرايز (CHIPS FRIES)</h3>
-      <p>اختر شيبسك المفضل (دريتوس، ليز، جيتوس) مع اضافات: هالبينو، ذرة، زيتون، جبن شيدر، خس، مخلل</p>
-      <div class="normal-price">3,500 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('chipsfries', -1)">-</button>
-      <span class="qty-num" id="qty-chipsfries">0</span>
-      <button class="btn-qty" onclick="changeQty('chipsfries', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info">
-      <h3>فنكر بالجبن (CHEESE FRIES)</h3>
-      <p>اصابع البطاطا المقلية مع جبن الشيدر الذائب</p>
-      <div class="normal-price">2,000 د.ع</div>
-    </div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('cheesefries', -1)">-</button>
-      <span class="qty-num" id="qty-cheesefries">0</span>
-      <button class="btn-qty" onclick="changeQty('cheesefries', 1)">+</button>
-    </div>
-  </div>
-
-  <!-- قسم الإضافات والصوصات والمشروبات -->
   <div id="extras" class="section-title">🥤 الصوصات والمشروبات</div>
-  
-  <div class="item-card">
-    <div class="item-info"><h3>صوص جبن</h3><div class="normal-price">500 د.ع</div></div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('s_cheese', -1)">-</button>
-      <span class="qty-num" id="qty-s_cheese">0</span>
-      <button class="btn-qty" onclick="changeQty('s_cheese', 1)">+</button>
-    </div>
-  </div>
+  <div class="item-card"><div class="item-info"><h3>صوص جبن</h3><div class="normal-price">500 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('s_cheese', -1)">-</button><span class="qty-num" id="qty-s_cheese">0</span><button class="btn-qty" onclick="changeQty('s_cheese', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>صوص سبايسي</h3><div class="normal-price">500 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('s_spicy', -1)">-</button><span class="qty-num" id="qty-s_spicy">0</span><button class="btn-qty" onclick="changeQty('s_spicy', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>صوص كاتشب</h3><div class="normal-price">500 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('s_ketchup', -1)">-</button><span class="qty-num" id="qty-s_ketchup">0</span><button class="btn-qty" onclick="changeQty('s_ketchup', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>صوص ثومية</h3><div class="normal-price">500 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('s_toum', -1)">-</button><span class="qty-num" id="qty-s_toum">0</span><button class="btn-qty" onclick="changeQty('s_toum', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>صوص باربكيو</h3><div class="normal-price">500 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('s_bbq', -1)">-</button><span class="qty-num" id="qty-s_bbq">0</span><button class="btn-qty" onclick="changeQty('s_bbq', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>كولا</h3><div class="normal-price">500 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('cola', -1)">-</button><span class="qty-num" id="qty-cola">0</span><button class="btn-qty" onclick="changeQty('cola', 1)">+</button></div></div>
+  <div class="item-card"><div class="item-info"><h3>ماء</h3><div class="normal-price">250 د.ع</div></div><div class="controls"><button class="btn-qty" onclick="changeQty('water', -1)">-</button><span class="qty-num" id="qty-water">0</span><button class="btn-qty" onclick="changeQty('water', 1)">+</button></div></div>
 
-  <div class="item-card">
-    <div class="item-info"><h3>صوص سبايسي</h3><div class="normal-price">500 د.ع</div></div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('s_spicy', -1)">-</button>
-      <span class="qty-num" id="qty-s_spicy">0</span>
-      <button class="btn-qty" onclick="changeQty('s_spicy', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info"><h3>صوص كاتشب</h3><div class="normal-price">500 د.ع</div></div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('s_ketchup', -1)">-</button>
-      <span class="qty-num" id="qty-s_ketchup">0</span>
-      <button class="btn-qty" onclick="changeQty('s_ketchup', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info"><h3>صوص ثومية</h3><div class="normal-price">500 د.ع</div></div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('s_toum', -1)">-</button>
-      <span class="qty-num" id="qty-s_toum">0</span>
-      <button class="btn-qty" onclick="changeQty('s_toum', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info"><h3>صوص باربكيو</h3><div class="normal-price">500 د.ع</div></div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('s_bbq', -1)">-</button>
-      <span class="qty-num" id="qty-s_bbq">0</span>
-      <button class="btn-qty" onclick="changeQty('s_bbq', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info"><h3>كولا</h3><div class="normal-price">500 د.ع</div></div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('cola', -1)">-</button>
-      <span class="qty-num" id="qty-cola">0</span>
-      <button class="btn-qty" onclick="changeQty('cola', 1)">+</button>
-    </div>
-  </div>
-
-  <div class="item-card">
-    <div class="item-info"><h3>ماء</h3><div class="normal-price">250 د.ع</div></div>
-    <div class="controls">
-      <button class="btn-qty" onclick="changeQty('water', -1)">-</button>
-      <span class="qty-num" id="qty-water">0</span>
-      <button class="btn-qty" onclick="changeQty('water', 1)">+</button>
-    </div>
-  </div>
-
-  <!-- خانة الطلب المسبق ووقت الاستلام والملاحظات -->
   <div class="options-container">
     <input type="text" id="pickupTime" class="custom-input" placeholder="⏳ وقت الاستلام المسبق من الشاحنة (مثلاً: أصل خلال 20 دقيقة)">
     <input type="text" id="orderNotes" class="custom-input" placeholder="✍️ ملاحظات إضافية عامة على الطلب (بدون بصل، صوص زيادة...)">
@@ -1428,12 +1152,10 @@ body {
 <div style="height: 155px;"></div>
 
 <div class="footer">
-  <!-- العداد الإلكتروني الفوري -->
   <div class="live-counter">
     <span>🎄 عدد القطع: <strong id="totalCount">0</strong></span>
     <span>💵 المجموع: <strong id="totalPrice">0</strong> د.ع</span>
   </div>
-
   <div class="delivery-box">
     <span>🛵 التوصيل أو الاستلام:</span>
     <select id="deliveryFee" onchange="updateTotal()">
@@ -1445,8 +1167,25 @@ body {
   <button class="btn-order" onclick="sendOrder()">إرسال الطلب عبر الواتساب 🎅📲</button>
 </div>
 
+<!-- نافذة تفاصيل الآيتم التفاعلية -->
+<div id="itemModal" class="item-modal-overlay" onclick="closeItemModal(event)">
+  <div class="item-modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <button type="button" class="modal-close-btn" onclick="closeItemModal()">×</button>
+      <div id="modalIcon" class="modal-icon">🍔</div>
+      <h2 id="modalTitle" class="modal-title">اسم الوجبة</h2>
+      <div id="modalPrice" class="modal-price-badge">0 د.ع</div>
+    </div>
+    <div class="modal-body">
+      <p id="modalDesc" class="modal-desc"></p>
+      <div class="modal-ingredients-title">✨ شنو بداخلها؟</div>
+      <div id="modalIngredients" class="modal-ingredients-grid"></div>
+      <button type="button" class="modal-close-action" onclick="closeItemModal()">تمام، فهمت 👍</button>
+    </div>
+  </div>
+</div>
+
 <script>
-// إنشاء تساقط الثلوج الخفيف
 function createSnowflakes() {
   const container = document.getElementById('snowContainer');
   const flakes = ['❄', '❅', '❆', '•'];
@@ -1463,7 +1202,6 @@ function createSnowflakes() {
 }
 createSnowflakes();
 
-// ====== منطق قسم اصنع برغرك بنفسك ======
 const BASE_BUN_PRICE = 1000;
 let currentBurgerLayers = [];
 let customBurgersCart = [];
@@ -1575,7 +1313,6 @@ function renderCustomBurgersList() {
   });
 }
 
-// ====== باقي منطق السلة ======
 let cart = {
   bs_taco: 0, bs_burrito: 0, bs_chipsfries: 0, bs_crispyfries: 0, bs_combo964: 0,
   offer1: 0, offer2: 0, offer3: 0, offer4: 0,
@@ -1608,38 +1345,13 @@ function setMainTacoType(type) {
 }
 
 const prices = {
-  bs_burrito: 5000,
-  bs_chipsfries: 3500,
-  bs_crispyfries: 4000,
-  bs_combo964: 10000,
-  offer1: 10000,
-  offer2: 12000,
-  offer3: 8000,
-  offer4: 8000,
-  burrito: 5000,
-  burritoricedchicken: 7000,
-  burritoricedmeat: 8000,
-  zinger: 4000,
-  crispybox: 7000,
-  combo964: 10000,
-  rizoclassic: 5000,
-  rizospicy: 5000,
-  rizomix: 5000,
-  sharing: 10000,
-  cupfries: 1500,
-  kumpirchicken: 4500,
-  kumpirmeat: 5000,
-  crispyfries: 4000,
-  burgerfries: 5000,
-  chipsfries: 3500,
-  cheesefries: 2000,
-  s_cheese: 500,
-  s_spicy: 500,
-  s_ketchup: 500,
-  s_toum: 500,
-  s_bbq: 500,
-  cola: 500,
-  water: 250
+  bs_burrito: 5000, bs_chipsfries: 3500, bs_crispyfries: 4000, bs_combo964: 10000,
+  offer1: 10000, offer2: 12000, offer3: 8000, offer4: 8000,
+  burrito: 5000, burritoricedchicken: 7000, burritoricedmeat: 8000, zinger: 4000,
+  crispybox: 7000, combo964: 10000, rizoclassic: 5000, rizospicy: 5000, rizomix: 5000, sharing: 10000,
+  cupfries: 1500, kumpirchicken: 4500, kumpirmeat: 5000, crispyfries: 4000,
+  burgerfries: 5000, chipsfries: 3500, cheesefries: 2000,
+  s_cheese: 500, s_spicy: 500, s_ketchup: 500, s_toum: 500, s_bbq: 500, cola: 500, water: 250
 };
 
 function getItemPrice(key) {
@@ -1649,41 +1361,99 @@ function getItemPrice(key) {
 }
 
 const itemNames = {
-  bs_taco: "⭐ تاكو (الأكثر مبيعاً)",
-  bs_burrito: "⭐ بوريتو فنكر كرسبي (الأكثر مبيعاً)",
-  bs_chipsfries: "⭐ شيبس فرايز (الأكثر مبيعاً)",
-  bs_crispyfries: "⭐ كريسبي فرايز (الأكثر مبيعاً)",
-  bs_combo964: "⭐ كومبو 964 (الأكثر مبيعاً)",
-  offer1: "🔥 العرض الأول (2 زنجر + فنكر بالجبن + 2 ببسي)",
+  bs_taco: "⭐ تاكو (الأكثر مبيعاً)", bs_burrito: "⭐ بوريتو فنكر كرسبي (الأكثر مبيعاً)",
+  bs_chipsfries: "⭐ شيبس فرايز (الأكثر مبيعاً)", bs_crispyfries: "⭐ كريسبي فرايز (الأكثر مبيعاً)",
+  bs_combo964: "⭐ كومبو 964 (الأكثر مبيعاً)", offer1: "🔥 العرض الأول (2 زنجر + فنكر بالجبن + 2 ببسي)",
   offer2: "🔥 العرض الثاني (3 تاكو دجاج + 3 تاكو لحم + فنكر + 2 ببسي + 2 صوص)",
   offer3: "🔥 العرض الثالث (بوريتو فنكر كرسبي + شبس فرايز + صوص + ببسي)",
   offer4: "🔥 العرض الرابع (كومبير دجاج + شبس فرايز + قدح فنكر + ببسي)",
-  taco: "🌮 تاكو",
-  burrito: "🌯 بوريتو فنكر كرسبي",
-  burritoricedchicken: "🌯 بوريتو رز دجاج",
-  burritoricedmeat: "🌯 بوريتو رز لحم",
-  zinger: "🥪 زنجر",
-  crispybox: "📦 كرسبي بوكس",
-  combo964: "🔥 كومبو 964",
-  rizoclassic: "🍛 ريزو كلاسك + كولا",
-  rizospicy: "🍛 ريزو سبايسي + كولا",
-  rizomix: "🍛 ريزو مكس + كولا",
-  sharing: "🎉 وجبة المشاركة",
-  cupfries: "🥔 قدح فنكر",
-  kumpirchicken: "🥔 كومبير دجاج",
-  kumpirmeat: "🥔 كومبير لحم",
-  crispyfries: "🍟 كريسبي فرايز",
-  burgerfries: "🍔 برغر فرايز",
-  chipsfries: "🍟 شيبس فرايز",
-  cheesefries: "🧀 فنكر بالجبن",
-  s_cheese: "🧀 صوص جبن",
-  s_spicy: "🌶️ صوص سبايسي",
-  s_ketchup: "🍅 صوص كاتشب",
-  s_toum: "🧄 صوص ثومية",
-  s_bbq: "🥩 صوص باربكيو",
-  cola: "🥤 كولا",
-  water: "💧 ماء"
+  taco: "🌮 تاكو", burrito: "🌯 بوريتو فنكر كرسبي", burritoricedchicken: "🌯 بوريتو رز دجاج",
+  burritoricedmeat: "🌯 بوريتو رز لحم", zinger: "🥪 زنجر", crispybox: "📦 كرسبي بوكس",
+  combo964: "🔥 كومبو 964", rizoclassic: "🍛 ريزو كلاسك + كولا", rizospicy: "🍛 ريزو سبايسي + كولا",
+  rizomix: "🍛 ريزو مكس + كولا", sharing: "🎉 وجبة المشاركة", cupfries: "🥔 قدح فنكر",
+  kumpirchicken: "🥔 كومبير دجاج", kumpirmeat: "🥔 كومبير لحم", crispyfries: "🍟 كريسبي فرايز",
+  burgerfries: "🍔 برغر فرايز", chipsfries: "🍟 شيبس فرايز", cheesefries: "🧀 فنكر بالجبن",
+  s_cheese: "🧀 صوص جبن", s_spicy: "🌶️ صوص سبايسي", s_ketchup: "🍅 صوص كاتشب",
+  s_toum: "🧄 صوص ثومية", s_bbq: "🥩 صوص باربكيو", cola: "🥤 كولا", water: "💧 ماء"
 };
+
+const itemDetails = {
+  bs_taco: { icon: "🌮", desc: "3 قطع تاكو طازجة ومحمصة على الطريقة المكسيكية بنكهة 964 المميزة.", ingredients: ["خبز تورتيلا", "لحم أو دجاج", "خس طازج", "جبنة موزريلا", "صوص 964 الخاص"] },
+  bs_burrito: { icon: "🌯", desc: "لفة بوريتو مشبعة ومقرمشة تجمع بين الكرسبي والبطاطا والجبن الذائب.", ingredients: ["دجاج كرسبي", "فنكر مقرمش", "جبنة شيدر ذائبة", "خس طازج", "مخلل", "صوص 964 الخاص"] },
+  bs_chipsfries: { icon: "🍟", desc: "طبق فرايز مع الشيبس المفضل لك وإضافات غنية تعطي قرمشة ونكهة رهيبة.", ingredients: ["شيبس من اختيارك", "جبن شيدر", "هالبينو", "ذرة", "زيتون", "خس", "مخلل"] },
+  bs_crispyfries: { icon: "🍟", desc: "أصابع بطاطا ذهبية مغطاة بقطع دجاج الكرسبي المقرمشة والجبن الساخن.", ingredients: ["بطاطا فنكر مقرمشة", "قطع دجاج كرسبي", "جبن ذائب", "هالبينو", "خيار مخلل", "صوص مميز"] },
+  bs_combo964: { icon: "🔥", desc: "كومبو متكامل يجمع أشهر أصناف 964 في بوكس واحد مشبع.", ingredients: ["1 قطعة تاكو", "كرسبي فرايز", "بوريتو", "صوص خاص", "كولا"] },
+  offer1: { icon: "🎁", desc: "عرض مزدوج مثالي لشخصين بسعر مخفض.", ingredients: ["2 زنجر", "طبق فنكر بالجبن", "2 ببسي"] },
+  offer2: { icon: "🎁", desc: "عرض التجمعات! تشكيلة تاكو لحم ودجاج مع الإضافات والمشروبات.", ingredients: ["3 قطع تاكو دجاج", "3 قطع تاكو لحم", "فنكر", "2 ببسي", "2 صوص"] },
+  offer3: { icon: "🎁", desc: "وجبة فردية متكاملة تجمع البوريتو والشيبس فرايز.", ingredients: ["بوريتو فنكر كرسبي", "شبس فرايز", "صوص", "ببسي"] },
+  offer4: { icon: "🎁", desc: "لمحبي البطاطا المشوية! كومبير دجاج مع إضافات لذيذة.", ingredients: ["كومبير دجاج", "شبس فرايز", "قدح فنكر", "ببسي"] },
+  taco: { icon: "🌮", desc: "3 قطع تاكو محشوّة طازجة باللحم أو الدجاج مع صوص 964 الخاص.", ingredients: ["خبز تورتيلا", "لحم أو دجاج", "خس طازج", "جبنة موزريلا", "صوص 964 الخاص"] },
+  burrito: { icon: "🌯", desc: "بوريتو فنكر كرسبي بلفة مشبعة ونكهة غنية.", ingredients: ["دجاج كرسبي", "فنكر", "جبنة شيدر ذائبة", "خس طازج", "مخلل", "صوص 964 الخاص"] },
+  burritoricedchicken: { icon: "🌯", desc: "بوريتو غني محشو بالرز المتبل وقطع الدجاج والصوص.", ingredients: ["رز 964 الخاص", "دجاج متبل", "جبن", "صوص مميز", "إضافات طازجة"] },
+  burritoricedmeat: { icon: "🌯", desc: "بوريتو غني محشو بالرز المتبل واللحم اللذيذ والصوص.", ingredients: ["رز 964 الخاص", "لحم متبل", "جبن", "صوص مميز", "إضافات طازجة"] },
+  zinger: { icon: "🥪", desc: "ساندويتش زنجر كلاسيكي مقرمش بخبز فرنسي طازج.", ingredients: ["خبز فرنسي طازج", "قطع دجاج مقرمشة", "خس طازج", "صوصات 964"] },
+  crispybox: { icon: "📦", desc: "بوكس كرسبي مقرمش ومشبع مع البطاطا والصوص والمشروب.", ingredients: ["4 قطع كرسبي", "بطاطا فنكر", "صوص", "كولا"] },
+  combo964: { icon: "🔥", desc: "تجربة 964 الكاملة في وجبة واحدة.", ingredients: ["1 قطعة تاكو", "كرسبي فرايز", "بوريتو", "صوص خاص", "كولا"] },
+  sharing: { icon: "🎉", desc: "وجبة المشاركة المصممة للجمعة والأصدقاء.", ingredients: ["2 تاكو دجاج", "2 تاكو لحم", "طبق فنكر بالجبن", "2 كولا", "2 صوص"] },
+  rizoclassic: { icon: "🍛", desc: "ريزو دجاج بنكهة كلاسيكية لذيذة تقدم مع كولا باردة.", ingredients: ["رز متبل", "قطع دجاج كرسبي", "صوص كلاسك", "علبة كولا"] },
+  rizospicy: { icon: "🌶️", desc: "ريزو دجاج سبايسي لمحبي النكهة الحارة مع كولا.", ingredients: ["رز متبل", "قطع دجاج كرسبي", "صوص سبايسي حار", "علبة كولا"] },
+  rizomix: { icon: "🍛", desc: "ريزو مكس يجمع أكثر من نكهة وصوص في طبق واحد.", ingredients: ["رز متبل", "قطع دجاج كرسبي", "مكس صوصات", "علبة كولا"] },
+  cupfries: { icon: "🥔", desc: "قدح سريع من أصابع البطاطا الذهبية المقرمشة.", ingredients: ["بطاطا فنكر مقلية", "ملح خفيف"] },
+  kumpirchicken: { icon: "🥔", desc: "بطاطا كومبير مشوية بالفرن ومهروسة مع الزبد والجبن ومحشوة بالدجاج.", ingredients: ["بطاطا مشوية", "زبد", "جبنة موزريلا", "دجاج متبل", "إضافات فاخرة"] },
+  kumpirmeat: { icon: "🥔", desc: "بطاطا كومبير مشوية بالفرن ومهروسة مع الزبد والجبن ومحشوة باللحم.", ingredients: ["بطاطا مشوية", "زبد", "جبنة موزريلا", "لحم متبل", "إضافات فاخرة"] },
+  crispyfries: { icon: "🍟", desc: "بطاطا ذهبية مغطاة بدجاج كرسبي وجبن ذائب.", ingredients: ["بطاطا مقرمشة", "دجاج كرسبي", "جبن ذائب", "هالبينو", "خيار", "صوص مميز"] },
+  burgerfries: { icon: "🍔", desc: "بطاطا مقرمشة مع شريحة برغر مشوية والجبن الذائب.", ingredients: ["بطاطا مقرمشة", "شريحة برغر", "جبن ذائب", "هالبينو", "خيار", "صوص مميز"] },
+  chipsfries: { icon: "🍟", desc: "اختر شيبسك المفضل (دوريتوس، ليز، شيتوس) مع إضافات كاملة.", ingredients: ["شيبس من اختيارك", "هالبينو", "ذرة", "زيتون", "جبن شيدر", "خس", "مخلل"] },
+  cheesefries: { icon: "🧀", desc: "فنكر مقرمش مغرق بجبن الشيدر الذائب.", ingredients: ["أصابع بطاطا مقلية", "جبن شيدر ذائب"] },
+  s_cheese: { icon: "🧀", desc: "صوص جبن شيدر كريمي وساخن.", ingredients: ["جبن شيدر ذائب"] },
+  s_spicy: { icon: "🌶️", desc: "صوص سبايسي حار يضيف نكهة قوية.", ingredients: ["فلفل حار", "خلطة 964"] },
+  s_ketchup: { icon: "🍅", desc: "صوص كاتشب كلاسيكي.", ingredients: ["طماطة", "بهارات خفيفة"] },
+  s_toum: { icon: "🧄", desc: "ثومية كريمية ناعمة.", ingredients: ["ثوم", "زيت", "ليمون"] },
+  s_bbq: { icon: "🥩", desc: "صوص باربكيو مدخن بطعم مميز.", ingredients: ["صلصة باربكيو مدخنة"] },
+  cola: { icon: "🥤", desc: "مشروب غازي بارد ومنعش.", ingredients: ["علبة كولا باردة"] },
+  water: { icon: "💧", desc: "ماء شرب نقي وبارد.", ingredients: ["عبوة ماء بارد"] }
+};
+
+function openItemModal(key) {
+  const info = itemDetails[key];
+  if (!info) return;
+  document.getElementById('modalIcon').innerText = info.icon;
+  document.getElementById('modalTitle').innerText = (itemNames[key] || '').replace(/^[^\s]+\s/, '');
+  document.getElementById('modalPrice').innerText = getItemPrice(key).toLocaleString() + ' د.ع';
+  document.getElementById('modalDesc').innerText = info.desc;
+  const ingContainer = document.getElementById('modalIngredients');
+  ingContainer.innerHTML = '';
+  info.ingredients.forEach(item => {
+    const tag = document.createElement('span');
+    tag.className = 'ing-tag';
+    tag.innerText = '✓ ' + item;
+    ingContainer.appendChild(tag);
+  });
+  document.getElementById('itemModal').classList.add('show');
+}
+
+function closeItemModal(event) {
+  if (!event || event.target.id === 'itemModal') {
+    document.getElementById('itemModal').classList.remove('show');
+  }
+}
+
+document.querySelectorAll('.item-card').forEach(card => {
+  const qtySpan = card.querySelector('.qty-num');
+  const titleEl = card.querySelector('h3');
+  if (!qtySpan) return;
+  const key = qtySpan.id.replace('qty-', '');
+  if (titleEl && itemDetails[key]) {
+    const hint = document.createElement('span');
+    hint.className = 'tap-hint';
+    hint.innerText = '🔍 التفاصيل';
+    titleEl.appendChild(hint);
+  }
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('button') || e.target.closest('input') || e.target.closest('label')) return;
+    openItemModal(key);
+  });
+});
 
 function changeQty(item, delta) {
   cart[item] = Math.max(0, cart[item] + delta);
@@ -1694,7 +1464,6 @@ function changeQty(item, delta) {
 function updateTotal() {
   let count = customBurgersCart.length;
   let itemsTotal = customBurgersCart.reduce((sum, b) => sum + b.price, 0);
-
   for (let key in cart) {
     if (cart[key] > 0) {
       count += cart[key];
@@ -1708,7 +1477,6 @@ function updateTotal() {
   }
   let deliveryCost = parseInt(document.getElementById('deliveryFee').value);
   let grandTotal = itemsTotal + deliveryCost;
-  
   document.getElementById('totalCount').innerText = count;
   document.getElementById('totalPrice').innerText = itemsTotal > 0 ? grandTotal.toLocaleString() : '0';
 }
@@ -1749,7 +1517,7 @@ function sendOrder() {
     message += `🍔 برغر مخصص #${i + 1} (${b.desc}): ${b.price} د.ع%0A`;
     itemsTotal += b.price;
   });
-  
+
   for (let key in cart) {
     if (cart[key] > 0) {
       let basePrice = getItemPrice(key);
@@ -1784,24 +1552,20 @@ function sendOrder() {
       itemsTotal += itemTotal;
     }
   }
-  
-  if(itemsTotal === 0) { alert("الرجاء اختيار وجبة أو عرض واحد على الأقل قبل الإرسال!"); return; }
-  
+
+  if (itemsTotal === 0) { alert("الرجاء اختيار وجبة أو عرض واحد على الأقل قبل الإرسال!"); return; }
+
   let pickup = document.getElementById('pickupTime').value.trim();
-  if (pickup !== "") {
-    message += `----------------------------%0A⏳ وقت الاستلام المسبق: ${pickup}%0A`;
-  }
+  if (pickup !== "") message += `----------------------------%0A⏳ وقت الاستلام المسبق: ${pickup}%0A`;
 
   let userNotes = document.getElementById('orderNotes').value.trim();
-  if (userNotes !== "") {
-    message += `📝 ملاحظات الزبون العامة: ${userNotes}%0A`;
-  }
+  if (userNotes !== "") message += `📝 ملاحظات الزبون العامة: ${userNotes}%0A`;
 
   let deliverySelect = document.getElementById('deliveryFee');
   let deliveryCost = parseInt(deliverySelect.value);
   let deliveryText = deliverySelect.options[deliverySelect.selectedIndex].text;
   let grandTotal = itemsTotal + deliveryCost;
-  
+
   message += `----------------------------%0A🛵 نوع الطلب/التوصيل: ${deliveryText}%0A💰 المجموع الكلي: ${grandTotal} د.ع`;
   let phone = "9647739531300";
   window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
@@ -1811,17 +1575,13 @@ let slideIndex = 0;
 showSlides();
 
 function showSlides() {
-  let i;
   let slides = document.getElementsByClassName("slide");
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";  
-  }
+  for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
   slideIndex++;
-  if (slideIndex > slides.length) {slideIndex = 1}    
-  slides[slideIndex-1].style.display = "block";  
+  if (slideIndex > slides.length) slideIndex = 1;
+  slides[slideIndex - 1].style.display = "block";
   setTimeout(showSlides, 3000);
 }
 </script>
-
 </body>
 </html>
