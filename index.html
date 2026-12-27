@@ -94,18 +94,20 @@ body {
   justify-content: space-between;
   gap: 14px;
 }
-.hero-title { margin: 0 0 6px 0; font-size: 30px; line-height: 1.1; font-weight: 900; color: var(--cream); }
+.hero-title { margin: 0 0 6px 0; font-size: 30px; line-height: 1.15; font-weight: 900; color: var(--cream); }
 .hero-sub { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
 .status-chip {
   font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
   background: rgba(37, 211, 102, 0.14); color: #5cf29c; border: 1px solid rgba(92, 242, 156, 0.35);
 }
-.hero-mascot {
-  width: 92px; height: 92px; border-radius: 22px; background: var(--bg-dark);
-  border: 2px solid var(--orange); display: flex; flex-direction: column;
-  align-items: center; justify-content: center; flex-shrink: 0; font-size: 32px;
+.hero-logo-box {
+  width: 96px; height: 96px; border-radius: 20px; background: var(--bg-dark);
+  border: 2px solid var(--cream); overflow: hidden; flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
 }
-.hero-mascot span { font-size: 10px; font-weight: 900; color: var(--cream); }
+.hero-logo-box img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
 
 .quick-links {
   max-width: 680px; margin: 0 auto 10px auto; padding: 0 16px;
@@ -181,7 +183,7 @@ body {
 
 .extras-box {
   width: 100%; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-soft);
-  display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px;
+  display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; margin-bottom: 8px;
 }
 .extra-option {
   background: var(--bg-dark); border: 1px solid var(--border-soft); padding: 3px 8px;
@@ -226,7 +228,39 @@ body {
 .builder-card { background: var(--bg-dark); border: 1px solid var(--border-soft); border-radius: 18px; padding: 14px; margin-bottom: 14px; }
 .builder-collapsible { display: none; }
 .builder-collapsible.open { display: block; }
-.burger-stage, .taco-stage { background: var(--card-dark); border: 1px solid var(--border-soft); border-radius: 14px; padding: 18px 10px; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; }
+.burger-stage, .taco-stage { background: var(--card-dark); border: 1px solid var(--border-soft); border-radius: 14px; padding: 18px 10px; min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
+
+/* تصميم صانع التاكو التفاعلي المحسّن */
+.taco-visual-tray { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: flex-end; min-height: 92px; padding-top: 12px; }
+.taco-3d {
+  position: relative; width: 112px; height: 68px; display: flex; align-items: flex-end; justify-content: center;
+  animation: popIn 0.25s ease-out;
+}
+@keyframes popIn {
+  0% { transform: scale(0.7) translateY(8px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.taco-back-shell {
+  position: absolute; bottom: 0; width: 104px; height: 54px; border-radius: 56px 56px 12px 12px;
+  background: linear-gradient(180deg, #d89b44, #a96d1e); border: 2px solid #7a4b10; z-index: 1;
+}
+.taco-filling-stack {
+  position: absolute; bottom: 18px; width: 88px; display: flex; flex-wrap: wrap; justify-content: center;
+  align-items: center; gap: 2px; z-index: 2; font-size: 16px; line-height: 1;
+  transition: transform 0.2s ease;
+}
+.taco-front-shell {
+  position: absolute; bottom: 0; width: 104px; height: 34px; border-radius: 12px 12px 14px 14px;
+  background: linear-gradient(180deg, #f5cd79, #d49435); border: 2px solid #8a5614; z-index: 3;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.35);
+  display: flex; align-items: center; justify-content: center;
+  color: #4f2c07; font-size: 10px; font-weight: 900; letter-spacing: 0.3px;
+}
+.taco-sauce-drip {
+  position: absolute; top: -4px; width: 76px; height: 6px; border-radius: 99px; z-index: 4;
+  animation: popIn 0.2s ease;
+}
+
 .burger-stack { width: 100%; max-width: 220px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .burger-layers-container { width: 100%; display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; }
 .bun-top { width: 82%; height: 34px; background: linear-gradient(180deg, #e5a957, #c87e28); border-radius: 70px 70px 8px 8px; }
@@ -247,13 +281,6 @@ body {
 .layer-sauce-ketchup { background: #c91818; height: 6px; }
 .layer-sauce-mayo { background: #fff9e6; height: 6px; }
 
-.taco-visual-tray { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-.taco-shell-wrap {
-  width: 104px; height: 58px; border-radius: 60px 60px 10px 10px;
-  background: linear-gradient(180deg, #f3c875, #c8872c); border: 2px solid #9c6117;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  color: #2b1406; font-size: 11px; font-weight: 900; padding: 4px; text-align: center;
-}
 .qty-selector-row { display: flex; gap: 8px; margin-bottom: 10px; }
 .taco-qty-btn { flex: 1; background: var(--card-dark); color: var(--cream); border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px; font-weight: 800; cursor: pointer; font-family: inherit; }
 .taco-qty-btn.active { background: var(--cream); color: var(--bg-dark); }
@@ -344,16 +371,15 @@ body {
 
 <section class="hero-box">
   <div>
-    <h2 class="hero-title" id="heroTitle">نكهة الشارع.<br>بأجواء شتوية.</h2>
+    <h2 class="hero-title" id="heroTitle">نكهة الشوارع<br>بأسلوبنا</h2>
     <div class="hero-sub">
       <span id="heroLoc">📍 فود تراك · حديقة حي المدراء، البصرة</span>
       <span class="status-chip" id="shopStatus">🟢 مفتوحة الآن</span>
     </div>
     <div style="font-size:12px; color:var(--cream);" id="heroHours">⏰ 6:00 مساءً – 2:00 صباحاً</div>
   </div>
-  <div class="hero-mascot">
-    <div>🎅🌵</div>
-    <span>@964truck</span>
+  <div class="hero-logo-box">
+    <img src="image_d0a80f.png" alt="964 Street Bites Logo">
   </div>
 </section>
 
@@ -377,6 +403,7 @@ body {
   <a href="#offers" class="nav-btn" data-ar="العروض" data-en="Offers">العروض</a>
   <a href="#tacos" class="nav-btn" data-ar="التاكو" data-en="Tacos">التاكو</a>
   <a href="#burritos" class="nav-btn" data-ar="البوريتو" data-en="Burritos">البوريتو</a>
+  <a href="#burgers" class="nav-btn" data-ar="البرغرات" data-en="Burgers">البرغرات</a>
   <a href="#sandwiches" class="nav-btn" data-ar="الساندويتشات" data-en="Sandwiches">الساندويتشات</a>
   <a href="#meals" class="nav-btn" data-ar="الوجبات" data-en="Meals">الوجبات</a>
   <a href="#rizo" class="nav-btn" data-ar="الريزو" data-en="Rizo">الريزو</a>
@@ -440,6 +467,7 @@ body {
     <div class="builder-group-title">🥗 الإضافات والصوصات</div>
     <div class="builder-options-grid">
       <button type="button" class="t-btn" onclick="toggleTacoExtra(this,'cheese','جبن زيادة',500)"><span>🧀 جبن زيادة</span><span class="b-price">+500</span></button>
+      <button type="button" class="t-btn" onclick="toggleTacoExtra(this,'pico','سلطة بيكو دي غايو',500)"><span>🥗 بيكو دي غايو</span><span class="b-price">+500</span></button>
       <button type="button" class="t-btn" onclick="toggleTacoExtra(this,'lettuce','خس',0)"><span>🥬 خس</span><span class="b-price">مجاني</span></button>
       <button type="button" class="t-btn" onclick="toggleTacoExtra(this,'jalapeno','هالبينو',0)"><span>🌶️ هالبينو</span><span class="b-price">مجاني</span></button>
       <button type="button" class="t-btn" onclick="toggleTacoExtra(this,'corn','ذرة',0)"><span>🌽 ذرة</span><span class="b-price">مجاني</span></button>
@@ -468,6 +496,7 @@ body {
       </div>
       <div class="extras-box" onclick="event.stopPropagation()">
         <label class="extra-option"><input type="checkbox" id="bs_extra_cheese" onchange="updateTotal()"> جبن زيادة (+500)</label>
+        <label class="extra-option"><input type="checkbox" id="bs_extra_pico" onchange="updateTotal()"> سلطة بيكو دي غايو (+500)</label>
         <label class="extra-option"><input type="checkbox" id="bs_extra_spicy"> سبايسي</label>
         <label class="extra-option"><input type="checkbox" id="bs_no_onion"> بدون بصل</label>
         <label class="extra-option"><input type="checkbox" id="bs_no_jalapeno"> بدون هالبينو</label>
@@ -487,13 +516,69 @@ body {
       <p>كرسبي مع فنكر، جبنة الشيدر الذائبة، خس، مخلل، وصوص 964</p>
       <div class="extras-box" onclick="event.stopPropagation()">
         <label class="extra-option"><input type="checkbox" id="b_extra_cheese" onchange="updateTotal()"> جبن زيادة (+500)</label>
+        <label class="extra-option"><input type="checkbox" id="b_extra_pico" onchange="updateTotal()"> سلطة بيكو دي غايو (+500)</label>
         <label class="extra-option"><input type="checkbox" id="b_no_pickles"> بدون مخلل</label>
       </div>
       <div class="item-bottom"><span class="normal-price">5,000 د.ع</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('bs_burrito',-1)">-</button><span class="qty-num" id="qty-bs_burrito">0</span><button class="btn-qty" onclick="changeQty('bs_burrito',1)">+</button></div></div>
     </div>
   </div>
-  <div class="item-card" data-key="burritoricedchicken"><div class="item-thumb">🌯</div><div class="item-info"><h3>بوريتو رز دجاج</h3><p>رز خاص مع دجاج متبل وإضافات وصوص</p><div class="item-bottom"><span class="normal-price">7,000 د.ع</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('burritoricedchicken',-1)">-</button><span class="qty-num" id="qty-burritoricedchicken">0</span><button class="btn-qty" onclick="changeQty('burritoricedchicken',1)">+</button></div></div></div></div>
-  <div class="item-card" data-key="burritoricedmeat"><div class="item-thumb">🌯</div><div class="item-info"><h3>بوريتو رز لحم</h3><p>رز خاص مع لحم متبل وإضافات وصوص</p><div class="item-bottom"><span class="normal-price">8,000 د.ع</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('burritoricedmeat',-1)">-</button><span class="qty-num" id="qty-burritoricedmeat">0</span><button class="btn-qty" onclick="changeQty('burritoricedmeat',1)">+</button></div></div></div></div>
+  <div class="item-card" data-key="burritoricedchicken">
+    <div class="item-thumb">🌯</div>
+    <div class="item-info">
+      <h3>بوريتو رز دجاج</h3>
+      <p>رز خاص مع دجاج متبل وإضافات وصوص</p>
+      <div class="extras-box" onclick="event.stopPropagation()">
+        <label class="extra-option"><input type="checkbox" id="bc_extra_pico" onchange="updateTotal()"> سلطة بيكو دي غايو (+500)</label>
+      </div>
+      <div class="item-bottom"><span class="normal-price">7,000 د.ع</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('burritoricedchicken',-1)">-</button><span class="qty-num" id="qty-burritoricedchicken">0</span><button class="btn-qty" onclick="changeQty('burritoricedchicken',1)">+</button></div></div>
+    </div>
+  </div>
+  <div class="item-card" data-key="burritoricedmeat">
+    <div class="item-thumb">🌯</div>
+    <div class="item-info">
+      <h3>بوريتو رز لحم</h3>
+      <p>رز خاص مع لحم متبل وإضافات وصوص</p>
+      <div class="extras-box" onclick="event.stopPropagation()">
+        <label class="extra-option"><input type="checkbox" id="bm_extra_pico" onchange="updateTotal()"> سلطة بيكو دي غايو (+500)</label>
+      </div>
+      <div class="item-bottom"><span class="normal-price">8,000 د.ع</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('burritoricedmeat',-1)">-</button><span class="qty-num" id="qty-burritoricedmeat">0</span><button class="btn-qty" onclick="changeQty('burritoricedmeat',1)">+</button></div></div>
+    </div>
+  </div>
+
+  <!-- قسم البرغرات الجديد -->
+  <div id="burgers" class="section-head"><h2 class="section-title" data-ar="🍔 البرغرات" data-en="🍔 Burgers">🍔 البرغرات</h2><span class="section-count">4</span></div>
+  <div class="item-card" data-key="grandchickenburger">
+    <div class="item-thumb">🍗</div>
+    <div class="item-info">
+      <h3>كراند جكن بركر</h3>
+      <p>خبز برغر محمص، قطع دجاج كرسبي، خس، جبن شيدر، صوص الهاني ماستر</p>
+      <div class="item-bottom"><span class="normal-price">5,000 د.ع</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('grandchickenburger',-1)">-</button><span class="qty-num" id="qty-grandchickenburger">0</span><button class="btn-qty" onclick="changeQty('grandchickenburger',1)">+</button></div></div>
+    </div>
+  </div>
+  <div class="item-card" data-key="burger964">
+    <div class="item-thumb">🍔</div>
+    <div class="item-info">
+      <h3>برغر 964</h3>
+      <p>خبز محمص، قطعة لحم بقري، دوريتوس مقرمش، جبن شيدر، خس، صوص 964 الخاص</p>
+      <div class="item-bottom"><span class="normal-price">7,500 د.ع</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('burger964',-1)">-</button><span class="qty-num" id="qty-burger964">0</span><button class="btn-qty" onclick="changeQty('burger964',1)">+</button></div></div>
+    </div>
+  </div>
+  <div class="item-card" data-key="classicburger">
+    <div class="item-thumb">🍔</div>
+    <div class="item-info">
+      <h3>كلاسك برغر</h3>
+      <p>خبز برغر محمص، قطعة لحم بقري، جبن شيدر، خس، طماطم، بصل، مخلل، صوص 964 الخاص</p>
+      <div class="item-bottom"><span class="normal-price">6,000 د.ع</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('classicburger',-1)">-</button><span class="qty-num" id="qty-classicburger">0</span><button class="btn-qty" onclick="changeQty('classicburger',1)">+</button></div></div>
+    </div>
+  </div>
+  <div class="item-card" data-key="doublesmashburger">
+    <div class="item-thumb">🔥</div>
+    <div class="item-info">
+      <h3>دبل سماش برغر</h3>
+      <p>خبز برغر محمص، قطعتين لحم بقري سماش، خس، جبن شيدر، بصل، صوص برغر</p>
+      <div class="item-bottom"><span class="normal-price">7,000 د.ع</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('doublesmashburger',-1)">-</button><span class="qty-num" id="qty-doublesmashburger">0</span><button class="btn-qty" onclick="changeQty('doublesmashburger',1)">+</button></div></div>
+    </div>
+  </div>
 
   <div id="sandwiches" class="section-head"><h2 class="section-title" data-ar="🥪 ساندويتشات" data-en="🥪 Sandwiches">🥪 ساندويتشات</h2><span class="section-count">CUSTOM + 1</span></div>
   <div class="builder-promo-card" onclick="toggleBuilder('burgerBuilderBox','burgerToggleBtn')">
@@ -560,8 +645,9 @@ body {
   <div class="item-card" data-key="cheesefries"><div class="item-thumb">🧀</div><div class="item-info"><h3>فنكر بالجبن</h3><p>أصابع بطاطا مقلية مع جبن شيدر ذائب</p><div class="item-bottom"><span class="normal-price">2,000 د.ع</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('cheesefries',-1)">-</button><span class="qty-num" id="qty-cheesefries">0</span><button class="btn-qty" onclick="changeQty('cheesefries',1)">+</button></div></div></div></div>
 
   <section id="sauces" class="sauces-section-wrap">
-    <h2 class="section-title" data-ar="🥣 الصوصات" data-en="🥣 Sauces">🥣 الصوصات</h2>
+    <h2 class="section-title" data-ar="🥣 الصوصات والإضافات" data-en="🥣 Sauces & Extras">🥣 الصوصات والإضافات</h2>
     <div class="sauces-grid">
+      <div class="sauce-card" onclick="openItemModal('s_pico')"><div class="sauce-top"><span class="emoji">🥗</span><span>بيكو دي غايو</span></div><div class="item-bottom"><span class="normal-price">500</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('s_pico',-1)">-</button><span class="qty-num" id="qty-s_pico">0</span><button class="btn-qty" onclick="changeQty('s_pico',1)">+</button></div></div></div>
       <div class="sauce-card" onclick="openItemModal('s_cheese')"><div class="sauce-top"><span class="emoji">🧀</span><span>صوص جبن</span></div><div class="item-bottom"><span class="normal-price">500</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('s_cheese',-1)">-</button><span class="qty-num" id="qty-s_cheese">0</span><button class="btn-qty" onclick="changeQty('s_cheese',1)">+</button></div></div></div>
       <div class="sauce-card" onclick="openItemModal('s_spicy')"><div class="sauce-top"><span class="emoji">🌶️</span><span>سبايسي</span></div><div class="item-bottom"><span class="normal-price">500</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('s_spicy',-1)">-</button><span class="qty-num" id="qty-s_spicy">0</span><button class="btn-qty" onclick="changeQty('s_spicy',1)">+</button></div></div></div>
       <div class="sauce-card" onclick="openItemModal('s_ketchup')"><div class="sauce-top"><span class="emoji">🍅</span><span>كاتشب</span></div><div class="item-bottom"><span class="normal-price">500</span><div class="controls" onclick="event.stopPropagation()"><button class="btn-qty" onclick="changeQty('s_ketchup',-1)">-</button><span class="qty-num" id="qty-s_ketchup">0</span><button class="btn-qty" onclick="changeQty('s_ketchup',1)">+</button></div></div></div>
@@ -590,7 +676,7 @@ body {
   </button>
 </div>
 
-<!-- لعبة الطريق الصحراوية (مستوحاة من الصورة) -->
+<!-- لعبة الطريق الصحراوية -->
 <div id="gameOverlay" class="game-overlay">
   <div class="game-hud">
     <div style="font-weight:900; color:var(--cream);">🌮 <span id="gameCoins">0</span></div>
@@ -623,6 +709,7 @@ body {
     <div id="modalIngredients" style="margin-bottom:12px;"></div>
     <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">يتناسب مع / PAIRS WELL WITH:</div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+      <button type="button" class="pair-chip" onclick="changeQty('s_pico',1)">+ 🥗 بيكو دي غايو (500)</button>
       <button type="button" class="pair-chip" onclick="changeQty('s_cheese',1)">+ 🧀 صوص جبن (500)</button>
       <button type="button" class="pair-chip" onclick="changeQty('s_spicy',1)">+ 🌶️ سبايسي (500)</button>
       <button type="button" class="pair-chip" onclick="changeQty('cola',1)">+ 🥤 كولا (500)</button>
@@ -671,7 +758,7 @@ function createSnowflakes() {
 }
 createSnowflakes();
 
-/* تصحيح اللغة والاتجاه (افتراضي عربي -> يظهر EN، وعند الضغط يصير إنجليزي -> يظهر عربي) */
+/* تبديل اللغة والاتجاه */
 let currentLang = 'ar';
 function toggleLang() {
   currentLang = currentLang === 'ar' ? 'en' : 'ar';
@@ -679,7 +766,7 @@ function toggleLang() {
   document.documentElement.lang = isEn ? 'en' : 'ar';
   document.documentElement.dir = isEn ? 'ltr' : 'rtl';
   document.getElementById('langBtn').innerText = isEn ? 'عربي' : 'EN';
-  document.getElementById('heroTitle').innerHTML = isEn ? 'Not your typical<br>street food.' : 'نكهة الشارع.<br>بأجواء شتوية.';
+  document.getElementById('heroTitle').innerHTML = isEn ? 'Street flavor.<br>Our way.' : 'نكهة الشوارع<br>بأسلوبنا';
   document.getElementById('heroLoc').innerText = isEn ? '📍 Food truck · Al Mudaraa Park, Basra' : '📍 فود تراك · حديقة حي المدراء، البصرة';
   document.getElementById('heroHours').innerText = isEn ? '⏰ 6:00 PM – 2:00 AM' : '⏰ 6:00 مساءً – 2:00 صباحاً';
   document.querySelectorAll('[data-ar][data-en]').forEach(el => {
@@ -707,8 +794,22 @@ function toggleBuilder(boxId, btnId) {
   btn.innerText = open ? 'إغلاق الصانع ▴' : 'افتح الصانع ▾';
 }
 
-/* صانع التاكو */
+/* صانع التاكو التفاعلي المحسّن */
 let customTacoQty = 1, customTacoFilling = null, customTacoExtras = [], customTacosCart = [];
+const fillingEmojiMap = {
+  'seasoned-chicken': '🍗',
+  'seasoned-beef': '🥩',
+  'burger-beef': '🍔',
+  'crispy-chicken': '🔥'
+};
+const extraEmojiMap = {
+  'cheese': '🧀',
+  'pico': '🥗',
+  'lettuce': '🥬',
+  'jalapeno': '🌶️',
+  'corn': '🌽'
+};
+
 function setCustomTacoQty(q) {
   customTacoQty = q;
   [1,2,3].forEach(n => document.getElementById('tqty-'+n).classList.toggle('active', n === q));
@@ -729,13 +830,54 @@ function toggleTacoExtra(btn, id, name, price) {
 function renderTacoVisual() {
   const tray = document.getElementById('tacoVisualTray'); tray.innerHTML = '';
   for (let i = 0; i < customTacoQty; i++) {
-    const d = document.createElement('div'); d.className = 'taco-shell-wrap';
-    d.innerText = customTacoFilling ? customTacoFilling.name : '🌮'; tray.appendChild(d);
+    const wrap = document.createElement('div');
+    wrap.className = 'taco-3d';
+
+    const back = document.createElement('div');
+    back.className = 'taco-back-shell';
+    wrap.appendChild(back);
+
+    const stack = document.createElement('div');
+    stack.className = 'taco-filling-stack';
+
+    if (customTacoFilling) {
+      const fIcon = fillingEmojiMap[customTacoFilling.id] || '🥩';
+      stack.innerHTML += `<span>${fIcon}</span><span>${fIcon}</span><span>${fIcon}</span>`;
+    } else {
+      stack.innerHTML += `<span style="opacity:.4;font-size:12px;">✨</span>`;
+    }
+
+    customTacoExtras.forEach(e => {
+      if (extraEmojiMap[e.id]) {
+        stack.innerHTML += `<span>${extraEmojiMap[e.id]}</span>`;
+      }
+    });
+
+    if (customTacoExtras.some(e => e.id === 'sauce-964')) {
+      const drip = document.createElement('div');
+      drip.className = 'taco-sauce-drip';
+      drip.style.background = '#e06d2b';
+      stack.appendChild(drip);
+    } else if (customTacoExtras.some(e => e.id === 'sauce-spicy')) {
+      const drip = document.createElement('div');
+      drip.className = 'taco-sauce-drip';
+      drip.style.background = '#d91c1c';
+      stack.appendChild(drip);
+    }
+
+    wrap.appendChild(stack);
+
+    const front = document.createElement('div');
+    front.className = 'taco-front-shell';
+    front.innerText = customTacoFilling ? customTacoFilling.name : '964 TACO';
+    wrap.appendChild(front);
+
+    tray.appendChild(wrap);
   }
   const total = (customTacoFilling ? customTacoFilling.unitPrice * customTacoQty : 0) + customTacoExtras.reduce((s,e)=>s+e.price,0);
   document.getElementById('tacoBuilderPrice').innerText = total.toLocaleString() + ' د.ع';
   document.getElementById('tacoBuilderSummaryText').innerText = customTacoFilling ? `${customTacoQty} × ${customTacoFilling.name}` : 'اختر الحشوة';
-  document.getElementById('tacoStageLabel').innerText = customTacoFilling ? `${customTacoQty} تاكو • ${customTacoFilling.name}` : 'اختر الحشوة';
+  document.getElementById('tacoStageLabel').innerText = customTacoFilling ? `${customTacoQty} تاكو • ${customTacoFilling.name}` + (customTacoExtras.length ? ` • +${customTacoExtras.length} إضافات` : '') : 'اختر الحشوة لتظهر داخل التاكو';
 }
 function resetTacoBuilder() {
   customTacoQty = 1; customTacoFilling = null; customTacoExtras = [];
@@ -799,10 +941,12 @@ function renderCustomBurgersList() {
 let cart = {
   bs_taco:0, bs_burrito:0, bs_chipsfries:0, bs_crispyfries:0, bs_combo964:0,
   offer1:0, offer2:0, offer3:0, offer4:0,
-  burritoricedchicken:0, burritoricedmeat:0, zinger:0, crispybox:0,
+  burritoricedchicken:0, burritoricedmeat:0,
+  grandchickenburger:0, burger964:0, classicburger:0, doublesmashburger:0,
+  zinger:0, crispybox:0,
   rizoclassic:0, rizospicy:0, rizomix:0, sharing:0, cupfries:0,
   kumpirchicken:0, kumpirmeat:0, burgerfries:0, cheesefries:0,
-  s_cheese:0, s_spicy:0, s_ketchup:0, s_toum:0, s_bbq:0, cola:0, water:0
+  s_pico:0, s_cheese:0, s_spicy:0, s_ketchup:0, s_toum:0, s_bbq:0, cola:0, water:0
 };
 let bsTacoType = 'meat';
 function setBestsellerType(type) {
@@ -817,22 +961,31 @@ function setBestsellerType(type) {
 const prices = {
   bs_burrito:5000, bs_chipsfries:3500, bs_crispyfries:4000, bs_combo964:10000,
   offer1:10000, offer2:12000, offer3:8000, offer4:8000,
-  burritoricedchicken:7000, burritoricedmeat:8000, zinger:4000, crispybox:7000,
+  burritoricedchicken:7000, burritoricedmeat:8000,
+  grandchickenburger:5000, burger964:7500, classicburger:6000, doublesmashburger:7000,
+  zinger:4000, crispybox:7000,
   rizoclassic:5000, rizospicy:5000, rizomix:5000, sharing:10000, cupfries:1500,
   kumpirchicken:4500, kumpirmeat:5000, burgerfries:5000, cheesefries:2000,
-  s_cheese:500, s_spicy:500, s_ketchup:500, s_toum:500, s_bbq:500, cola:500, water:250
+  s_pico:500, s_cheese:500, s_spicy:500, s_ketchup:500, s_toum:500, s_bbq:500, cola:500, water:250
 };
 function getItemPrice(key) { return key === 'bs_taco' ? (bsTacoType==='meat'?6000:5500) : (prices[key]||0); }
 
 const itemMeta = {
   bs_taco: { icon:'🌮', name:'تاكو (3 قطع)', desc:'3 قطع تاكو طازجة مع خس، جبنة موزريلا، وصوص 964 المميز.', ing:['تورتيلا','لحم أو دجاج','خس','موزريلا','صوص 964'] },
   bs_burrito: { icon:'🌯', name:'بوريتو فنكر كرسبي', desc:'كرسبي مع فنكر، جبنة الشيدر الذائبة، خس، مخلل، وصوص 964.', ing:['كرسبي','فنكر','شيدر','خس','مخلل'] },
+  burritoricedchicken: { icon:'🌯', name:'بوريتو رز دجاج', desc:'رز خاص مع دجاج متبل وإضافات وصوص.', ing:['رز خاص','دجاج متبل','صوص'] },
+  burritoricedmeat: { icon:'🌯', name:'بوريتو رز لحم', desc:'رز خاص مع لحم متبل وإضافات وصوص.', ing:['رز خاص','لحم متبل','صوص'] },
+  grandchickenburger: { icon:'🍗', name:'كراند جكن بركر', desc:'خبز برغر محمص، قطع دجاج كرسبي، خس، جبن شيدر، صوص الهاني ماستر.', ing:['خبز برغر محمص','دجاج كرسبي','خس','جبن شيدر','هاني ماستر'] },
+  burger964: { icon:'🍔', name:'برغر 964', desc:'خبز محمص، قطعة لحم بقري، دوريتوس مقرمش، جبن شيدر، خس، صوص 964 الخاص.', ing:['خبز محمص','لحم بقري','دوريتوس مقرمش','جبن شيدر','خس','صوص 964'] },
+  classicburger: { icon:'🍔', name:'كلاسك برغر', desc:'خبز برغر محمص، قطعة لحم بقري، جبن شيدر، خس، طماطم، بصل، مخلل، صوص 964 الخاص.', ing:['خبز محمص','لحم بقري','شيدر','خس','طماطم','بصل','مخلل','صوص 964'] },
+  doublesmashburger: { icon:'🔥', name:'دبل سماش برغر', desc:'خبز برغر محمص، قطعتين لحم بقري سماش، خس، جبن شيدر، بصل، صوص برغر.', ing:['خبز محمص','قطعتين سماش','خس','جبن شيدر','بصل','صوص برغر'] },
   bs_combo964: { icon:'🔥', name:'كومبو 964', desc:'تاكو + كرسبي فرايز + بوريتو + صوص + كولا.', ing:['تاكو','كريسبي فرايز','بوريتو','صوص','كولا'] },
   offer1: { icon:'🎁', name:'العرض الأول', desc:'2 زنجر + طبق فنكر بالجبن + 2 ببسي.', ing:['2 زنجر','فنكر بالجبن','2 ببسي'] },
   offer2: { icon:'🎁', name:'العرض الثاني', desc:'3 تاكو دجاج + 3 تاكو لحم + فنكر + 2 ببسي + 2 صوص.', ing:['6 تاكو','فنكر','2 ببسي','2 صوص'] },
   offer3: { icon:'🎁', name:'العرض الثالث', desc:'بوريتو فنكر كرسبي + شبس فرايز + صوص + ببسي.', ing:['بوريتو','شبس فرايز','صوص','ببسي'] },
   offer4: { icon:'🎁', name:'العرض الرابع', desc:'كومبير دجاج + شبس فرايز + قدح فنكر + ببسي.', ing:['كومبير','شبس فرايز','قدح فنكر','ببسي'] },
   zinger: { icon:'🥪', name:'زنجر', desc:'دجاج مقرمش مع خبز فرنسي وخس وصوصات 964.', ing:['خبز فرنسي','دجاج كرسبي','خس','صوصات'] },
+  s_pico: { icon:'🥗', name:'سلطة بيكو دي غايو', desc:'سلطة مكسيكية طازجة (طماطم، بصل، كزبرة، ليمون).', ing:['طماطم','بصل','كزبرة','ليمون'] },
   s_cheese: { icon:'🧀', name:'صوص جبن', desc:'صوص شيدر كريمي ساخن.', ing:['شيدر ذائب'] },
   s_spicy: { icon:'🌶️', name:'صوص سبايسي', desc:'صوص حار بنكهة 964.', ing:['فلفل حار','خلطة 964'] },
   cola: { icon:'🥤', name:'كولا', desc:'مشروب غازي بارد.', ing:['علبة كولا'] },
@@ -874,8 +1027,17 @@ function updateTotal() {
     if (cart[key] > 0) {
       count += cart[key];
       let extra = 0;
-      if (key==='bs_taco' && document.getElementById('bs_extra_cheese')?.checked) extra += 500;
-      if (key==='bs_burrito' && document.getElementById('b_extra_cheese')?.checked) extra += 500;
+      if (key==='bs_taco') {
+        if (document.getElementById('bs_extra_cheese')?.checked) extra += 500;
+        if (document.getElementById('bs_extra_pico')?.checked) extra += 500;
+      }
+      if (key==='bs_burrito') {
+        if (document.getElementById('b_extra_cheese')?.checked) extra += 500;
+        if (document.getElementById('b_extra_pico')?.checked) extra += 500;
+      }
+      if (key==='burritoricedchicken' && document.getElementById('bc_extra_pico')?.checked) extra += 500;
+      if (key==='burritoricedmeat' && document.getElementById('bm_extra_pico')?.checked) extra += 500;
+
       const sub = cart[key] * (getItemPrice(key) + extra);
       itemsTotal += sub;
       const label = key === 'bs_taco' ? `تاكو (3 قطع) - ${bsTacoType==='meat'?'لحم':'دجاج'}` : (itemMeta[key]?.name || key);
@@ -917,12 +1079,19 @@ function sendOrder() {
       if (key==='bs_taco') {
         opt += ` (${bsTacoType==='meat'?'لحم':'دجاج'}`;
         if (document.getElementById('bs_extra_cheese')?.checked) { extra += 500; opt += ' + جبن'; }
+        if (document.getElementById('bs_extra_pico')?.checked) { extra += 500; opt += ' + بيكو دي غايو'; }
         if (document.getElementById('bs_extra_spicy')?.checked) opt += ' + سبايسي';
         if (document.getElementById('bs_no_onion')?.checked) opt += ' - بدون بصل';
         if (document.getElementById('bs_no_jalapeno')?.checked) opt += ' - بدون هالبينو';
         opt += ')';
       }
-      if (key==='bs_burrito' && document.getElementById('b_extra_cheese')?.checked) { extra += 500; opt += ' (+ جبن)'; }
+      if (key==='bs_burrito') {
+        if (document.getElementById('b_extra_cheese')?.checked) { extra += 500; opt += ' (+ جبن)'; }
+        if (document.getElementById('b_extra_pico')?.checked) { extra += 500; opt += ' (+ بيكو دي غايو)'; }
+      }
+      if (key==='burritoricedchicken' && document.getElementById('bc_extra_pico')?.checked) { extra += 500; opt += ' (+ بيكو دي غايو)'; }
+      if (key==='burritoricedmeat' && document.getElementById('bm_extra_pico')?.checked) { extra += 500; opt += ' (+ بيكو دي غايو)'; }
+
       const sub = cart[key] * (getItemPrice(key) + extra);
       msg += `${itemMeta[key]?.name || key}${opt}: ${cart[key]} (${sub} د.ع)%0A`;
       itemsTotal += sub;
@@ -955,7 +1124,7 @@ const ctx = canvas.getContext('2d');
 let gameRAF = null, gameRunning = false, gameMuted = false;
 let playerLane = 1, playerX = 190, targetX = 190;
 let score = 0, coins = 0, speed = 4.2, roadScroll = 0, spawnTimer = 0;
-let entities = []; // { lane, y, kind: 'taco' | 'rock' }
+let entities = [];
 
 function openGame() {
   document.getElementById('gameOverlay').classList.add('show');
@@ -1010,26 +1179,21 @@ canvas.addEventListener('touchend', e => {
 
 function drawRoadAndSky() {
   const W = canvas.width, H = canvas.height, horizon = H * 0.34;
-  // سماء الغروب
   const sky = ctx.createLinearGradient(0, 0, 0, horizon);
   sky.addColorStop(0, '#4d261a'); sky.addColorStop(0.5, '#c95b22'); sky.addColorStop(1, '#f3c168');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizon);
 
-  // شمس الغروب
   ctx.fillStyle = '#fff0b8';
   ctx.beginPath(); ctx.arc(W/2, horizon, 46, Math.PI, 0); ctx.fill();
 
-  // صحراء الجوانب
   ctx.fillStyle = '#d9b56c'; ctx.fillRect(0, horizon, W, H - horizon);
 
-  // طريق ثلاثي المسارات
   ctx.fillStyle = '#5a3a2e';
   ctx.beginPath();
   ctx.moveTo(W*0.42, horizon); ctx.lineTo(W*0.58, horizon);
   ctx.lineTo(W*0.92, H); ctx.lineTo(W*0.08, H);
   ctx.closePath(); ctx.fill();
 
-  // خطوط المسارات المتحركة
   roadScroll = (roadScroll + speed * 5) % 44;
   ctx.strokeStyle = '#efe5bd'; ctx.lineWidth = 3;
   [0.47, 0.53].forEach(ratio => {
@@ -1040,7 +1204,6 @@ function drawRoadAndSky() {
     }
   });
 
-  // صبّار على الجوانب
   ctx.font = '24px serif'; ctx.textAlign = 'center';
   for (let i = 0; i < 4; i++) {
     const t = ((roadScroll/44 + i) % 4) / 4;
@@ -1097,7 +1260,6 @@ function gameLoop() {
     if (e.y > H + 30) entities.splice(i, 1);
   }
 
-  // اللاعب (صبّار بقبعة برتقالية)
   ctx.font = '44px serif'; ctx.textAlign = 'center';
   ctx.fillText('🌵', playerX, H - 56);
   ctx.font = '24px serif';
